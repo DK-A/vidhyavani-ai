@@ -33,28 +33,28 @@ const PHASES = ["ROUTE", "DIAGNOSE", "TEACH", "TRANSFER", "WRAP"];
 
 const TOPIC_PRIMERS: Record<string, Record<Lang, string>> = {
   circuits_parallel: {
-    en: "Quick Concept: Electricity needs a complete closed loop to flow. Series shares one path; parallel gives each bulb its own path.",
-    ta: "சுருக்கமான விளக்கம்: மின்சாரம் பாய முழுமையான மூடிய சுற்று தேவை. தொடர் சுற்றில் ஒரே பாதை; இணை சுற்றில் தனித்தனி பாதை.",
-    hi: "मुख्य बात: बिजली बहने के लिए पूरा बंद रास्ता चाहिए। श्रेणी में एक रास्ता होता है; समानांतर में हर बल्ब का अलग रास्ता।",
-    kn: "ಸರಳ ವಿವರಣೆ: ವಿದ್ಯುತ್ ಹರಿಯಲು ಪೂರ್ಣ ಮುಚ್ಚಿದ ಮಾರ್ಗ ಬೇಕು. ಸರಣಿಯಲ್ಲಿ ಒಂದೇ ದಾರಿ; ಸಮಾನಾಂತರದಲ್ಲಿ ಪ್ರತಿ ಬಲ್ಬ್‌ಗೂ ಪ್ರತ್ಯೇಕ ದಾರಿ.",
+    en: "Let's understand circuits first: electricity needs a complete closed loop to flow. In series, bulbs share one path; in parallel, each bulb gets its own separate path. Now let's think together!",
+    ta: "முதலில் மின்சுற்றைப் புரிந்துகொள்வோம்: மின்சாரம் பாய முழுமையான மூடிய சுற்று தேவை. தொடர் சுற்றில் ஒரே பாதை; இணை சுற்றில் ஒவ்வொரு பல்பிற்கும் தனித்தனி பாதை. இப்போது சிந்திப்போம்!",
+    hi: "पहले परिपथ को समझते हैं: बिजली बहने के लिए पूरा बंद रास्ता चाहिए। श्रेणी में एक ही रास्ता होता है, जबकि समानांतर में हर बल्ब का अलग रास्ता होता है। अब सोचते हैं!",
+    kn: "ಮೊದಲು ಸರ್ಕ್ಯೂಟ್ ಅರ್ಥಮಾಡಿಕೊಳ್ಳೋಣ: ವಿದ್ಯುತ್ ಹರಿಯಲು ಪೂರ್ಣ ಮುಚ್ಚಿದ ಮಾರ್ಗ ಬೇಕು. ಸರಣಿಯಲ್ಲಿ ಒಂದೇ ದಾರಿ; ಸಮಾನಾಂತರದಲ್ಲಿ ಪ್ರತಿ ಬಲ್ಬ್‌ಗೂ ಪ್ರತ್ಯೇಕ ದಾರಿ ಇರುತ್ತದೆ. ಈಗ ಯೋಚಿಸೋಣ!",
   },
   photosynthesis: {
-    en: "Quick Concept: Plants make glucose (food) in green leaves using sunlight, water, and carbon dioxide, releasing oxygen.",
-    ta: "சுருக்கமான விளக்கம்: தாவரங்கள் சூரிய ஒளி, நீர் மற்றும் கார்பன் டை ஆக்சைடு மூலம் இலைகளில் உணவு தயாரித்து ஆக்ஸிஜனை வெளியிடுகின்றன.",
-    hi: "मुख्य बात: पौधे धूप, पानी और कार्बन डाइऑक्साइड से हरी पत्तियों में भोजन बनाते हैं और ऑक्सीजन छोड़ते हैं।",
-    kn: "ಸರಳ ವಿವರಣೆ: ಸಸ್ಯಗಳು ಸೂರ್ಯನ ಬೆಳಕು, ನೀರು ಮತ್ತು ಕಾರ್ಬನ್ ಡೈಆಕ್ಸೈಡ್ ಬಳಸಿ ಎಲೆಗಳಲ್ಲಿ ಆಹಾರ ತಯಾರಿಸಿ ಆಮ್ಲಜನಕ ಬಿಡುಗಡೆ ಮಾಡುತ್ತವೆ.",
+    en: "Let's understand photosynthesis first: plants make their own food, called glucose, inside green leaves using sunlight, water, and carbon dioxide, while releasing fresh oxygen. Now let's think together!",
+    ta: "முதலில் ஒளிச்சேர்க்கையைப் புரிந்துகொள்வோம்: தாவரங்கள் சூரிய ஒளி, நீர் மற்றும் கார்பன் டை ஆக்சைடு உதவியால் பச்சை இலைகளில் உணவு தயாரித்து ஆக்ஸிஜனை வெளியிடுகின்றன. இப்போது சிந்திப்போம்!",
+    hi: "पहले प्रकाश संश्लेषण को समझते हैं: पौधे सूरज की रोशनी, पानी और कार्बन डाइऑक्साइड की मदद से हरी पत्तियों में अपना भोजन बनाते हैं और ऑक्सीजन छोड़ते हैं। अब सोचते हैं!",
+    kn: "ಮೊದಲು ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳೋಣ: ಸಸ್ಯಗಳು ಸೂರ್ಯನ ಬೆಳಕು, ನೀರು ಮತ್ತು ಕಾರ್ಬನ್ ಡೈಆಕ್ಸೈಡ್ ಬಳಸಿ ಹಸಿರು ಎಲೆಗಳಲ್ಲಿ ಆಹಾರ ತಯಾರಿಸಿ ಆಮ್ಲಜನಕ ಬಿಡುಗಡೆ ಮಾಡುತ್ತವೆ. ಈಗ ಯೋಚಿಸೋಣ!",
   },
   force_pressure: {
-    en: "Quick Concept: A force is a push or pull. Pressure equals Force divided by Area — smaller area means higher pressure.",
-    ta: "சுருக்கமான விளக்கம்: விசை என்பது தள்ளுதல் அல்லது இழுத்தல். அழுத்தம் = விசை / பரப்பளவு; பரப்பளவு குறைந்தால் அழுத்தம் கூடும்.",
-    hi: "मुख्य बात: बल एक धक्का या खिंचाव है। दाब = बल / क्षेत्रफल — क्षेत्रफल कम होने पर दाब बढ़ता है।",
-    kn: "ಸರಳ ವಿವರಣೆ: ಬಲ ಎಂದರೆ ತಳ್ಳುವುದು ಅಥವಾ ಎಳೆಯುವುದು. ಒತ್ತಡ = ಬಲ / ವಿಸ್ತೀರ್ಣ — ವಿಸ್ತೀರ್ಣ ಕಡಿಮೆಯಾದರೆ ಒತ್ತಡ ಹೆಚ್ಚಾಗುತ್ತದೆ.",
+    en: "Let's understand force and pressure first: a force is simply a push or a pull, and pressure is that force spread over an area — smaller area creates higher pressure. Now let's think together!",
+    ta: "முதலில் விசை மற்றும் அழுத்தத்தைப் புரிந்துகொள்வோம்: விசை என்பது தள்ளுதல் அல்லது இழுத்தல். அழுத்தம் என்பது பரப்பளவில் செயல்படும் விசை; பரப்பளவு குறைந்தால் அழுத்தம் கூடும். இப்போது சிந்திப்போம்!",
+    hi: "पहले बल और दाब को समझते हैं: बल एक धक्का या खिंचाव है, और दाब क्षेत्रफल पर लगने वाला बल है — क्षेत्रफल कम होने पर दाब बढ़ता है। अब सोचते हैं!",
+    kn: "ಮೊದಲು ಬಲ ಮತ್ತು ಒತ್ತಡವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳೋಣ: ಬಲ ಎಂದರೆ ತಳ್ಳುವುದು ಅಥವಾ ಎಳೆಯುವುದು; ವಿಸ್ತೀರ್ಣ ಕಡಿಮೆಯಾದರೆ ಒತ್ತಡ ಹೆಚ್ಚಾಗುತ್ತದೆ. ಈಗ ಯೋಚಿಸೋಣ!",
   },
   linear_equations: {
-    en: "Quick Concept: An equation works like a balanced scale — whatever operation you do on one side, do the exact same on the other.",
-    ta: "சுருக்கமான விளக்கம்: சமன்பாடு ஒரு சமநிலையான தராசு போன்றது — ஒரு பக்கம் செய்வதை மற்ற பக்கமும் செய்ய வேண்டும்.",
-    hi: "मुख्य बात: समीकरण एक संतुलित तराजू की तरह है — जो एक तरफ करें, वही दूसरी तरफ भी करें।",
-    kn: "ಸರಳ ವಿವರಣೆ: ಸಮೀಕರಣವು ಸಮತೋಲಿತ ತಕ್ಕಡಿಯಂತಿದೆ — ಒಂದು ಬದಿ ಮಾಡಿದ ಕ್ರಿಯೆಯನ್ನೇ ಇನ್ನೊಂದು ಬದಿಯೂ ಮಾಡಬೇಕು.",
+    en: "Let's understand linear equations first: an equation works just like a balanced scale — whatever operation you do on one side, you must do the exact same on the other. Now let's think together!",
+    ta: "முதலில் சமன்பாடுகளைப் புரிந்துகொள்வோம்: ஒரு சமன்பாடு சமநிலையான தராசு போன்றது — ஒரு பக்கம் செய்வதை மற்ற பக்கமும் செய்ய வேண்டும். இப்போது சிந்திப்போம்!",
+    hi: "पहले समीकरण को समझते हैं: एक समीकरण संतुलित तराजू की तरह होता है — जो काम आप एक तरफ करते हैं, वही दूसरी तरफ भी करना होता है। अब सोचते हैं!",
+    kn: "ಮೊದಲು ರೇಖೀಯ ಸಮೀಕರಣವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳೋಣ: ಸಮೀಕರಣವು ಸಮತೋಲಿತ ತಕ್ಕಡಿಯಂತಿದೆ — ಒಂದು ಬದಿ ಮಾಡಿದ ಕ್ರಿಯೆಯನ್ನೇ ಇನ್ನೊಂದು ಬದಿಯೂ ಮಾಡಬೇಕು. ಈಗ ಯೋಚಿಸೋಣ!",
   },
 };
 
@@ -204,7 +204,22 @@ export function App() {
     setInterim("");
     setDailyCapReached(Boolean(res.daily_cap_reached));
     setTab("learn");
-    speakTurn(res.say);
+    const primer = TOPIC_PRIMERS[topic.id]?.[lang] || TOPIC_PRIMERS[topic.id]?.en;
+    if (primer && res.say) {
+      setSpeaking(true);
+      setAudioBlocked(false);
+      playPlaylist(
+        [
+          { id: "primer", text: primer, audio: `/api/tts?lang=${lang}&text=${encodeURIComponent(primer)}` },
+          { id: "q1", text: res.say.text, audio: res.say.audio || `/api/tts?lang=${lang}&text=${encodeURIComponent(res.say.text)}` },
+        ],
+        lang,
+        () => {},
+        () => setSpeaking(false)
+      );
+    } else {
+      speakTurn(res.say);
+    }
   };
 
   const routeAnyDoubt = async (q: string) => {
@@ -752,9 +767,25 @@ export function App() {
                         color: "#065F46",
                         fontWeight: 600,
                         lineHeight: 1.45,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 10,
                       }}
                     >
-                      📘 {TOPIC_PRIMERS[activeTopic.id][lang] || TOPIC_PRIMERS[activeTopic.id].en}
+                      <span>📘 {TOPIC_PRIMERS[activeTopic.id][lang] || TOPIC_PRIMERS[activeTopic.id].en}</span>
+                      <button
+                        type="button"
+                        className="btn-ghost"
+                        style={{ padding: "4px 8px", flexShrink: 0 }}
+                        aria-label="Replay concept explanation"
+                        onClick={() => {
+                          const p = TOPIC_PRIMERS[activeTopic.id][lang] || TOPIC_PRIMERS[activeTopic.id].en;
+                          speakTurn({ text: p, audio: `/api/tts?lang=${lang}&text=${encodeURIComponent(p)}` });
+                        }}
+                      >
+                        🔊
+                      </button>
                     </div>
                   )}
                   {say && (
