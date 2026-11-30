@@ -1,0 +1,376 @@
+id: circuits_parallel
+subject: Science
+tier: flagship
+review:
+  en: {signed: false, reviewer: "", date: ""}
+  ta: {signed: false, reviewer: "", date: ""}
+  hi: {signed: false, reviewer: "", date: ""}
+  kn: {signed: false, reviewer: "", date: ""}
+
+title:
+  en: "Series and parallel circuits"
+  ta: "தொடர் மற்றும் பக்க இணைப்பு"
+  hi: "श्रेणी और समांतर परिपथ"
+  kn: "ಸರಣಿ ಮತ್ತು ಸಮಾನಾಂತರ ಮಂಡಲಗಳು"
+
+route_keywords:
+  - circuit
+  - circuits
+  - parallel
+  - series
+  - bulb
+  - bulbs
+  - electricity
+  - current
+  - மின்சுற்று
+  - தொடர்
+  - பக்க
+  - இணைப்பு
+  - பல்பு
+  - கரண்ட்
+  - சர்க்யூட்
+  - பேரலல்
+  - சீரிஸ்
+  - परिपथ
+  - समांतर
+  - श्रेणी
+  - बल्ब
+  - करंट
+  - ಮಂಡಲ
+  - ಸರಣಿ
+  - ಸಮಾನಾಂತರ
+  - ಬಲ್ಬ್
+  - ಕರೆಂಟ್
+
+diagnostic:
+  - sub_id: series_break
+    q:
+      en: "Two bulbs share one loop. If one bulb breaks, what happens?"
+      ta: "ஒரு சுற்றில் இரண்டு பல்புகள் உள்ளன. ஒன்று போனால் என்ன ஆகும்?"
+      hi: "एक ही तार में दो बल्ब हैं। एक टूट जाए तो क्या होगा?"
+      kn: "ಒಂದೇ ತಂತಿಯಲ್ಲಿ ಎರಡು ಬಲ್ಬ್‌ಗಳಿವೆ. ಒಂದು ಒಡೆದರೆ ಏನಾಗುತ್ತದೆ?"
+    exact:
+      - off
+      - stop
+      - stops
+      - dark
+      - goes off
+      - அணைந்துவிடும்
+      - எரியாது
+      - बंद
+      - बुझ
+      - ಆಫ್
+      - ನಿಲ್ಲುತ್ತದೆ
+    fuzzy_terms: []
+    correct:
+      - {all: [[other, second, both, all, எல்லா, மற்ற, दूसरा, बाकी, ಇನ್ನೊಂದು, ಎಲ್ಲಾ], [off, stop, stops, out, அணை, நின்று, बंद, बुझ, रुक, ಆಫ್, ನಿಲ್ಲ, ಆರ]], window: 6}
+      - {all: [[other, second, both, all, எல்லா, மற்ற, दूसरा, बाकी, ಇನ್ನೊಂದು], [glow, light, work, எரி, எரியும், जल, ಉರಿ, ಬೆಳಗ]], window: 6, neg: true}
+      - {phrase: [goes, off]}
+      - {phrase: [nothing, glows]}
+    misconceptions:
+      - id: stays_on
+        patterns:
+          - {all: [[other, second, மற்ற, दूसरा, बाकी, ಇನ್ನೊಂದು], [stays, keeps, glows, எரியும், எரியுது, जलता, ಜ್ವಲಿಸುತ್ತದೆ, ಉರಿಯುತ್ತದೆ]], window: 6}
+        counter:
+          q:
+            en: "In one single loop, can current jump across a broken gap?"
+            ta: "ஒரே ஒரு சுற்றில், உடைந்த இடத்தைத் தாண்டி கரண்ட் போகுமா?"
+            hi: "एक ही घेरे में, क्या करंट टूटे हिस्से के पार कूद सकता है?"
+            kn: "ಒಂದೇ ಸುತ್ತಿನಲ್ಲಿ, ಮುರಿದ ಜಾಗವನ್ನು ಕರೆಂಟ್ ದಾಟಬಹುದೇ?"
+          exact: ["no", "cant", "cannot", "இல்லை", "இல்ல", "போகாது", "முடியாது", "नहीं", "ಇಲ್ಲ"]
+          fuzzy_terms: []
+          correct:
+            - {all: [[current, கரண்ட், करंट, ಕರೆಂಟ್], [jump, cross, flow, pass, தாண்ட, போக, जा, दಾಟ, ಹರಿಯ]], window: 6, neg: true}
+          misconceptions: []
+
+  - sub_id: parallel_independence
+    q:
+      en: "At home, if one bulb fuses, why do others stay lit?"
+      ta: "வீட்டில் ஒரு பல்பு போனால், மற்றவை ஏன் தொடர்ந்து எரிகின்றன?"
+      hi: "घर में एक बल्ब फ्यूज़ हो जाए, तो बाकी क्यों जलते रहते हैं?"
+      kn: "ಮನೆಯಲ್ಲಿ ಒಂದು ಬಲ್ಬ್ ಹಾಳಾದರೆ, ಉಳಿದವು ಏಕೆ ಉರಿಯುತ್ತವೆ?"
+    exact:
+      - parallel
+      - பேரலல்
+      - பாரலல்
+      - பக்க இணைப்பு
+      - தனி வழி
+      - समांतर
+      - ಸಮಾನಾಂತರ
+    fuzzy_terms: [parallel]
+    correct:
+      - {all: [[separate, own, different, another, தனி, தனித்தனி, வேற, अलग, اپنا, ಬೇರೆ, ಪ್ರತ್ಯೇಕ], [path, wire, line, route, way, வழி, பாதை, லைன், रास्ता, तार, ದಾರಿ, ತಂತಿ]], window: 6}
+      - {all: [[each, every, ஒவ்வொரு, हर, प्रत्येक, ಪ್ರತಿ], [own, separate, தனி, தனித்தனி, अलग, ಪ್ರತ್ಯೇಕ]], window: 6}
+      - {all: [[current, கரண்ட், करंट, ಕರೆಂಟ್], [splits, divides, பிரி, बंट, ಹಂಚ]], window: 6}
+    misconceptions:
+      - id: used_up
+        patterns:
+          - {all: [[uses, used, finish, finishes, eats, தீர்ந்து, குறைந்து, खत्म, खा, ಮುಗಿದು, ಖಾಲಿ], [current, power, electricity, கரண்ட், करंट, बिजली, ಕರೆಂಟ್]], window: 6}
+          - {phrase: [uses, it, all]}
+        counter:
+          q:
+            en: "If bulb one used up all current, how would bulb two glow?"
+            ta: "முதல் பல்பு எல்லா கரண்டையும் எடுத்தால், இரண்டாவது பல்பு எப்படி எரியும்?"
+            hi: "पहला बल्ब सारा करंट ले ले, तो दूसरा बल्ब कैसे जलेगा?"
+            kn: "ಮೊದಲ ಬಲ್ಬ್ ಎಲ್ಲಾ ಕರೆಂಟ್ ತಿಂದರೆ, ಎರಡನೇ ಬಲ್ಬ್ ಹೇಗೆ ಉರಿಯುತ್ತದೆ?"
+          exact: ["cant", "cannot", "wont", "எரியாது", "இல்லை", "முடியாது", "नहीं", "ಇಲ್ಲ"]
+          fuzzy_terms: []
+          correct:
+            - {all: [[bulb, second, இரண்டாவது, दूसरा, ಎರಡನೇ], [glow, light, எரி, जलेगा, ಉರಿಯ]], window: 6, neg: true}
+            - {all: [[current, கரண்ட், करंट, ಕರೆಂಟ್], [used, finish, தீர்ந்து, खत्म, ಖಾಲಿ]], window: 6, neg: true}
+          misconceptions: []
+
+subskills:
+  - id: series_break
+    label:
+      en: "Series loop breaks together"
+      ta: "தொடர் இணைப்பில் சுற்று துண்டிப்பு"
+      hi: "श्रेणी परिपथ एक साथ रुकता है"
+      kn: "ಸರಣಿ ಮಂಡಲ ಒಟ್ಟಿಗೆ ನಿಲ್ಲುತ್ತದೆ"
+    visual: "series_loop.svg"
+    teach:
+      q:
+        en: "One wire connects battery, bulb A, and bulb B. What if A breaks?"
+        ta: "பேட்டரி, பல்பு A, B ஒரே கம்பியில் உள்ளன. A உடைந்தால் என்ன ஆகும்?"
+        hi: "एक तार बैटरी, बल्ब A और B को जोड़ता है। A टूटे तो क्या होगा?"
+        kn: "ಒಂದು ತಂತಿ ಬ್ಯಾಟರಿ, ಬಲ್ಬ್ A ಮತ್ತು B ಸೇರಿಸುತ್ತದೆ. A ಒಡೆದರೆ ಏನಾಗುತ್ತದೆ?"
+      exact:
+        - off
+        - stop
+        - stops
+        - dark
+        - அணைந்துவிடும்
+        - எரியாது
+        - बंद
+        - बुझ
+        - ಆಫ್
+      fuzzy_terms: []
+      correct:
+        - {all: [[b, other, second, bulb, மற்ற, எல்லா, दूसरा, बाकी, ಇನ್ನೊಂದು], [off, stop, stops, out, அணை, நின்று, बंद, बुझ, ಆಫ್, ನಿಲ್ಲ]], window: 6}
+        - {all: [[b, other, second, மற்ற, दूसरा, ಇನ್ನೊಂದು], [glow, light, எரி, எரியும், जल, ಉರಿ]], window: 6, neg: true}
+        - {phrase: [circuit, breaks]}
+        - {phrase: [no, path]}
+      misconceptions:
+        - id: stays_on
+          patterns:
+            - {all: [[b, other, second, மற்ற, दूसरा, ಇನ್ನೊಂದು], [stays, keeps, glows, எரியும், எரியுது, जलता, ಉರಿಯುತ್ತದೆ]], window: 6}
+          counter:
+            q:
+              en: "If a bridge breaks on a one-lane road, can cars reach B?"
+              ta: "ஒருவழிப் பாலம் உடைந்தால், வண்டிகள் B-க்கு போக முடியுமா?"
+              hi: "एक लेन वाली सड़क का पुल टूट जाए, तो क्या गाड़ियाँ B तक जाएँगी?"
+              kn: "ಒಂದೇ ದಾರಿಯ ಸೇತುವೆ ಮುರಿದರೆ, ಕಾರುಗಳು B ತಲುಪಬಹುದೇ?"
+            exact: ["no", "cant", "cannot", "இல்லை", "இல்ல", "முடியாது", "போகாது", "नहीं", "ಇಲ್ಲ"]
+            fuzzy_terms: []
+            correct:
+              - {all: [[cars, current, வண்டி, கரண்ட், गाड़ी, करंट, ಕಾರು, ಕರೆಂಟ್], [reach, cross, pass, போக, தாண்ட, जा, ತಲುಪ, ದಾಟ]], window: 6, neg: true}
+            misconceptions: []
+      hints:
+        nudge:
+          en: "Count how many paths the current has from battery to bulb B?"
+          ta: "பேட்டரியிலிருந்து பல்பு B-க்கு எத்தனை வழிகள் உள்ளன?"
+          hi: "बैटरी से बल्ब B तक करंट के कितने रास्ते हैं?"
+          kn: "ಬ್ಯಾಟರಿಯಿಂದ ಬಲ್ಬ್ B ಗೆ ಕರೆಂಟ್ ಹೋಗಲು ಎಷ್ಟು ದಾರಿಗಳಿವೆ?"
+        analogy:
+          en: "Think of one water pipe feeding two taps. If blocked first, does B flow?"
+          ta: "ஒரே தண்ணீர் குழாயில் முதல் வால்வு அடைத்தால், இரண்டாவது குழாயில் தண்ணீர் வருமா?"
+          hi: "एक पाइप से दो नल जुड़े हैं। पहला बंद हो तो दूसरे में पानी आएगा?"
+          kn: "ಒಂದೇ ಪೈಪ್‌ನಿಂದ ಎರಡು ನಲ್ಲಿಗಳಿವೆ. ಮೊದಲನೆಯದು ಮುಚ್ಚಿದರೆ B ನಲ್ಲಿ ನೀರು ಬರುತ್ತದೆಯೇ?"
+        contrast:
+          en: "One single loop versus two separate loops: which stops when one bulb breaks?"
+          ta: "ஒரே சுற்று அல்லது இரண்டு தனி சுற்று: எதில் ஒன்று போனால் மற்றதும் அணையும்?"
+          hi: "एक घेरा या दो अलग घेरे: किसमें एक बल्ब टूटने से सब रुकता है?"
+          kn: "ಒಂದು ಸುತ್ತೋ ಎರಡು ಪ್ರತ್ಯೇಕ ಸುತ್ತೋ: ಯಾವುದರಲ್ಲಿ ಒಂದು ಬಲ್ಬ್ ಒಡೆದರೆ ಎಲ್ಲಾ ನಿಲ್ಲುತ್ತದೆ?"
+        reveal:
+          en: "In a series loop, one break stops current everywhere. Can you say why?"
+          ta: "தொடர் சுற்றில் ஒரு இடத்தில் உடைந்தால் கரண்ட் நிற்கும். ஏன் என்று சொல்?"
+          hi: "श्रेणी परिपथ में एक जगह टूटने से करंट हर जगह रुकता है। क्यों बताओ?"
+          kn: "ಸರಣಿ ಮಂಡಲದಲ್ಲಿ ಒಂದು ಕಡೆ ಮುರಿದರೆ ಕರೆಂಟ್ ಎಲ್ಲೆಡೆ ನಿಲ್ಲುತ್ತದೆ. ಏಕೆ ಹೇಳು?"
+    transfer:
+      q:
+        en: "Old festival lights go dark when one bulb fails. How are they wired?"
+        ta: "திருவிழா சர விளக்கில் ஒரு பல்பு போனால் எல்லாம் அணையும். அது எந்த இணைப்பு?"
+        hi: "दिवाली की पुरानी लड़ी में एक बल्ब फ्यूज़ होने पर सब बंद होते हैं। यह कैसा जुड़ाव है?"
+        kn: "ಹಬ್ಬದ ಸರಮಾಲೆಯಲ್ಲಿ ಒಂದು ಬಲ್ಬ್ ಹೋದರೆ ಎಲ್ಲಾ ಆರಿದರೆ ಅದು ಯಾವ ಜೋಡಣೆ?"
+      exact:
+        - series
+        - சீரிஸ்
+        - சீரீஸ்
+        - சிரீஸ்
+        - தொடர்
+        - தொடர் இணைப்பு
+        - श्रेणी
+        - ಸರಣಿ
+      fuzzy_terms: [series]
+      correct:
+        - {all: [[series, single, one, தொடர், ஒரே, श्रेणी, एक, ಸರಣಿ, ಒಂದೇ], [loop, wire, path, circuit, சுற்று, வழி, இணைப்பு, तार, रास्ता, परिपथ, ಮಂಡಲ, ದಾರಿ]], window: 6}
+      misconceptions:
+        - id: parallel_guess
+          patterns:
+            - {all: [[parallel, பேரலல், பக்க, समांतर, ಸಮಾನಾಂತರ]], window: 4}
+          counter:
+            q:
+              en: "If they had separate paths, would every other bulb go dark too?"
+              ta: "தனித்தனி வழி இருந்தால், மற்ற பல்புகளும் அணைந்து போகுமா?"
+              hi: "अगर अलग रास्ते होते, तो क्या बाकी बल्ब भी बुझ जाते?"
+              kn: "ಪ್ರತ್ಯೇಕ ದಾರಿ ಇದ್ದಿದ್ದರೆ ಉಳಿದ ಬಲ್ಬ್‌ಗಳೂ ಆರಿಹೋಗುತ್ತಿದ್ದವೇ?"
+            exact: ["no", "wont", "இல்லை", "அணையாது", "नहीं", "ಇಲ್ಲ"]
+            fuzzy_terms: []
+            correct: []
+            misconceptions: []
+
+  - id: parallel_independence
+    label:
+      en: "Parallel branches stay independent"
+      ta: "பக்க இணைப்பில் தனித்தனி வழிகள்"
+      hi: "समांतर शाखाएँ स्वतंत्र रहती हैं"
+      kn: "ಸಮಾನಾಂತರ ಶಾಖೆಗಳು ಸ್ವತಂತ್ರವಾಗಿರುತ್ತವೆ"
+    visual: "parallel_branches.svg"
+    teach:
+      q:
+        en: "In house wiring, each bulb has its own branch. What if one fuses?"
+        ta: "வீட்டு வயரிங்கில் ஒவ்வொரு பல்புக்கும் தனி வழி உள்ளது. ஒன்று போனால் என்ன ஆகும்?"
+        hi: "घर की वायरिंग में हर बल्ब का अलग रास्ता है। एक फ्यूज़ हो तो क्या होगा?"
+        kn: "ಮನೆ ವೈರಿಂಗ್‌ನಲ್ಲಿ ಪ್ರತಿ ಬಲ್ಬ್‌ಗೂ ಪ್ರತ್ಯೇಕ ದಾರಿ ಇದೆ. ಒಂದು ಹೋದರೆ ಏನಾಗುತ್ತದೆ?"
+      exact:
+        - parallel
+        - பேரலல்
+        - தனி
+        - समांतर
+        - ಸಮಾನಾಂತರ
+      fuzzy_terms: [parallel]
+      correct:
+        - {all: [[other, others, rest, மற்ற, बाकी, ಉಳಿದ], [glow, stay, stays, lit, on, எரியும், எரியுது, जलते, ಉರಿಯುತ್ತವೆ]], window: 6}
+        - {all: [[separate, own, different, தனி, தனித்தனி, अलग, ಬೇರೆ, ಪ್ರತ್ಯೇಕ], [path, branch, wire, line, வழி, லைன், रास्ता, तार, ದಾರಿ]], window: 6}
+      misconceptions:
+        - id: used_up
+          patterns:
+            - {all: [[uses, used, finish, eats, தீர்ந்து, குறைந்து, खत्म, खा, ಖಾಲಿ], [current, power, கரண்ட், करंट, ಕರೆಂಟ್]], window: 6}
+            - {phrase: [uses, it, all]}
+          counter:
+            q:
+              en: "Each branch connects straight to the main supply. Does bulb A block B?"
+              ta: "ஒவ்வொரு கிளையும் நேராக மெயின் சப்ளையில் உள்ளது. A, B-ஐ தடுக்குமா?"
+              hi: "हर शाखा सीधे मेन सप्लाई से जुड़ी है। क्या बल्ब A, B को रोकेगा?"
+              kn: "ಪ್ರತಿ ಶಾಖೆ ನೇರವಾಗಿ ಮೇನ್ ಸಪ್ಲೈಗೆ ಸೇರಿದೆ. ಬಲ್ಬ್ A, B ಅನ್ನು ತಡೆಯುತ್ತದೆಯೇ?"
+            exact: ["no", "doesnt", "wont", "இல்லை", "இல்ல", "தடுக்காது", "नहीं", "ಇಲ್ಲ"]
+            fuzzy_terms: []
+            correct:
+              - {all: [[block, stop, தடு, रोक, ತಡೆ], [b, other, current]], window: 6, neg: true}
+            misconceptions: []
+        - id: one_wire_only
+          patterns:
+            - {phrase: [one, wire, only]}
+            - {phrase: [only, one, wire]}
+            - {phrase: [single, loop]}
+          counter:
+            q:
+              en: "Look at the diagram: how many separate branches leave the battery?"
+              ta: "படத்தைப் பார்: பேட்டரியிலிருந்து எத்தனை தனி கிளைகள் பிரிகின்றன?"
+              hi: "चित्र देखो: बैटरी से कितनी अलग शाखाएँ निकलती हैं?"
+              kn: "ಚಿತ್ರ ನೋಡು: ಬ್ಯಾಟರಿಯಿಂದ ಎಷ್ಟು ಪ್ರತ್ಯೇಕ ಶಾಖೆಗಳು ಹೊರಡುತ್ತವೆ?"
+            exact: ["two", "2", "இரண்டு", "ரெண்டு", "दो", "ಎರಡು"]
+            fuzzy_terms: []
+            correct:
+              - {all: [[two, separate, multiple, இரண்டு, ரெண்டு, தனி, दो, अलग, ಎರಡು, ಪ್ರತ್ಯೇಕ], [branch, branches, path, paths, கிளை, வழி, शाखा, रास्ता, ಶಾಖೆ, ದಾರಿ]], window: 6}
+            misconceptions: []
+      hints:
+        nudge:
+          en: "Look at the two branches. If branch one opens, is branch two still closed?"
+          ta: "இரண்டு கிளைகளைப் பார். முதல் கிளை திறந்தாலும் இரண்டாவது கிளை மூடியுள்ளதா?"
+          hi: "दोनों शाखाएँ देखो। पहली खुले, तो क्या दूसरी शाखा बंद है?"
+          kn: "ಎರಡು ಶಾಖೆಗಳನ್ನು ನೋಡು. ಮೊದಲ ಶಾಖೆ ತೆರೆದರೂ ಎರಡನೇ ಶಾಖೆ ಮುಚ್ಚಿದೆಯೇ?"
+        analogy:
+          en: "Two lanes leave one highway. If one lane closes, can cars use the other?"
+          ta: "நெடுஞ்சாலையில் இரண்டு பாதைகள் உள்ளன. ஒன்று மூடினால் மற்ற பாதையில் வண்டி போகுமா?"
+          hi: "हाईवे से दो सड़कें निकलती हैं। एक बंद हो तो क्या गाड़ियाँ दूसरी से जाएँगी?"
+          kn: "ಹೆದ್ದಾರಿಯಿಂದ ಎರಡು ದಾರಿಗಳಿವೆ. ಒಂದು ಮುಚ್ಚಿದರೆ ಕಾರುಗಳು ಇನ್ನೊಂದರಲ್ಲಿ ಹೋಗಬಹುದೇ?"
+        contrast:
+          en: "Does a fused bulb break the whole battery connection, or only its own branch?"
+          ta: "உடைந்த பல்பு மொத்த பேட்டரி இணைப்பைத் துண்டிக்குமா, தன் கிளையை மட்டுமா?"
+          hi: "फ्यूज़ बल्ब पूरी बैटरी का कनेक्शन तोड़ता है या सिर्फ अपनी शाखा?"
+          kn: "ಹಾಳಾದ ಬಲ್ಬ್ ಇಡೀ ಬ್ಯಾಟರಿ ಸಂಪರ್ಕ ಕತ್ತರಿಸುತ್ತದೆಯೇ ಅಥವಾ ತನ್ನ ಶಾಖೆಯನ್ನು ಮಾತ್ರವೇ?"
+        reveal:
+          en: "In parallel, each bulb has its own closed path, so others glow. Explain why?"
+          ta: "பக்க இணைப்பில் ஒவ்வொரு பல்புக்கும் தனி பாதை உள்ளதால் மற்றவை எரியும். ஏன் சொல்?"
+          hi: "समांतर में हर बल्ब का अपना रास्ता होता है, इसलिए बाकी जलते हैं। क्यों बताओ?"
+          kn: "ಸಮಾನಾಂತರದಲ್ಲಿ ಪ್ರತಿ ಬಲ್ಬ್‌ಗೂ ಸ್ವಂತ ದಾರಿ ಇದೆ, ಆದ್ದರಿಂದ ಉಳಿದವು ಉರಿಯುತ್ತವೆ. ಏಕೆ ಹೇಳು?"
+    transfer:
+      q:
+        en: "Why can you switch off your bedroom fan without stopping the kitchen light?"
+        ta: "படுக்கையறை ஃபேனை அணைத்தாலும் சமையலறை விளக்கு ஏன் எரிகிறது?"
+        hi: "बेडरूम का पंखा बंद करने पर भी रसोई की लाइट क्यों जलती रहती है?"
+        kn: "ಬೆಡ್‌ರೂಮ್ ಫ್ಯಾನ್ ಆಫ್ ಮಾಡಿದರೂ ಅಡುಗೆಮನೆ ಲೈಟ್ ಏಕೆ ಉರಿಯುತ್ತದೆ?"
+      exact:
+        - parallel
+        - பேரலல்
+        - பாரலல்
+        - பக்க இணைப்பு
+        - समांतर
+        - ಸಮಾನಾಂತರ
+      fuzzy_terms: [parallel]
+      correct:
+        - {all: [[separate, own, different, தனி, தனித்தனி, अलग, ಪ್ರತ್ಯೇಕ], [path, branch, circuit, wire, line, வழி, கிளை, லைன், रास्ता, तार, ದಾರಿ]], window: 6}
+        - {all: [[parallel, பேரலல், பக்க, समांतर, ಸಮಾನಾಂತರ], [wired, wiring, connected, circuit, இணைப்பு, जुड़ा, ಜೋಡಣೆ]], window: 6}
+      misconceptions:
+        - id: used_up
+          patterns:
+            - {all: [[uses, finish, தீர்ந்து, खत्म, ಖಾಲಿ], [current, கரண்ட், करंट, ಕರೆಂಟ್]], window: 6}
+          counter:
+            q:
+              en: "If the fan and light shared one single loop, what would happen?"
+              ta: "ஃபேனும் விளக்கும் ஒரே சுற்றில் இருந்தால் என்ன நடந்திருக்கும்?"
+              hi: "अगर पंखा और लाइट एक ही घेरे में होते, तो क्या होता?"
+              kn: "ಫ್ಯಾನ್ ಮತ್ತು ಲೈಟ್ ಒಂದೇ ಸುತ್ತಿನಲ್ಲಿ ಇದ್ದಿದ್ದರೆ ಏನಾಗುತ್ತಿತ್ತು?"
+            exact: ["off", "stop", "அணையும்", "நிற்கும்", "बंद", "ಆಫ್"]
+            fuzzy_terms: []
+            correct: []
+            misconceptions: []
+
+wrap:
+  q:
+    en: "In one short sentence, how are series and parallel circuits different?"
+    ta: "ஒரே வரியில், தொடர் மற்றும் பக்க இணைப்புக்கு என்ன வித்தியாசம்?"
+    hi: "एक छोटे वाक्य में, श्रेणी और समांतर परिपथ में क्या अंतर है?"
+    kn: "ಒಂದು ಚಿಕ್ಕ ವಾಕ್ಯದಲ್ಲಿ, ಸರಣಿ ಮತ್ತು ಸಮಾನಾಂತರ ಮಂಡಲಗಳಿಗೆ ಏನು ವ್ಯತ್ಯಾಸ?"
+  nudge:
+    en: "Mention what happens when one bulb breaks in each?"
+    ta: "ஒவ்வொன்றிலும் ஒரு பல்பு உடைந்தால் என்ன ஆகும் என்று சொல்ல முடியுமா?"
+    hi: "बता सकते हो दोनों में एक बल्ब टूटने पर क्या होता है?"
+    kn: "ಎರಡರಲ್ಲೂ ಒಂದು ಬಲ್ಬ್ ಒಡೆದರೆ ಏನಾಗುತ್ತದೆ ಹೇಳಬಲ್ಲಿರಾ?"
+  must_include:
+    - [series, one, single, தொடர், ஒரே, श्रेणी, एक, ಸರಣಿ, ಒಂದೇ]
+    - [parallel, separate, own, branch, பக்க, பேரலல், தனி, समांतर, अलग, ಸಮಾನಾಂತರ, ಪ್ರತ್ಯೇಕ]
+    - [break, breaks, stop, glow, உடைந்தால், அணை, எரி, टूट, बंद, जल, ಒಡೆದರೆ, ನಿಲ್ಲ, ಉರಿ]
+
+samples:
+  - label:
+      en: "Sample: Misconception (bulb uses up current)"
+      ta: "மாதிரி: தவறான புரிதல் (கரண்ட் தீர்ந்துவிடும்)"
+      hi: "नमूना: गलत धारणा (करंट खत्म होता है)"
+      kn: "ಮಾದರಿ: ತಪ್ಪು ಕಲ್ಪನೆ (ಕರೆಂಟ್ ಖಾಲಿಯಾಗುತ್ತದೆ)"
+    text:
+      en: "The first bulb uses all the current so others stop"
+      ta: "முதல் பல்பு எல்லா கரண்டையும் எடுத்தால் கரண்ட் தீர்ந்துவிடும்"
+      hi: "पहला बल्ब सारा करंट खा जाता है इसलिए बाकी रुकते हैं"
+      kn: "ಮೊದಲ ಬಲ್ಬ್ ಎಲ್ಲಾ ಕರೆಂಟ್ ಖಾಲಿ ಮಾಡುತ್ತದೆ"
+  - label:
+      en: "Sample: Correct (separate path)"
+      ta: "மாதிரி: சரியான பதில் (தனி வழி)"
+      hi: "नमूना: सही उत्तर (अलग रास्ता)"
+      kn: "ಮಾದರಿ: ಸರಿ ಉತ್ತರ (ಪ್ರತ್ಯೇಕ ದಾರಿ)"
+    text:
+      en: "Each bulb has its own separate path so others keep glowing"
+      ta: "ஒவ்வொரு பல்புக்கும் தனி வழி இருப்பதால் மற்றவை எரியும்"
+      hi: "हर बल्ब का अपना अलग रास्ता है इसलिए बाकी जलते हैं"
+      kn: "ಪ್ರತಿ ಬಲ್ಬ್‌ಗೂ ಪ್ರತ್ಯೇಕ ದಾರಿ ಇರುವುದರಿಂದ ಉಳಿದವು ಉರಿಯುತ್ತವೆ"
+  - label:
+      en: "Sample: Wrong (one wire)"
+      ta: "மாதிரி: தவறு (ஒரே கம்பி)"
+      hi: "नमूना: गलत (सिर्फ एक तार)"
+      kn: "ಮಾದರಿ: ತಪ್ಪು (ಒಂದೇ ತಂತಿ)"
+    text:
+      en: "There is only one wire for everything"
+      ta: "எல்லாவற்றுக்கும் ஒரே ஒயர் தான் உள்ளது"
+      hi: "सब कुछ के लिए सिर्फ एक ही तार है"
+      kn: "ಎಲ್ಲದಕ್ಕೂ ಒಂದೇ ತಂತಿ ಇದೆ"

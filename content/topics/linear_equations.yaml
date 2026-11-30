@@ -1,0 +1,135 @@
+id: linear_equations
+subject: Mathematics
+tier: beta
+review:
+  en: {signed: false, reviewer: "", date: ""}
+  ta: {signed: false, reviewer: "", date: ""}
+  hi: {signed: false, reviewer: "", date: ""}
+  kn: {signed: false, reviewer: "", date: ""}
+
+title:
+  en: "Linear Equations (Balance)"
+  ta: "ஒருபடிச் சமன்பாடுகள்"
+  hi: "रैखिक समीकरण (संतुलन)"
+  kn: "ರೇಖೀಯ ಸಮೀಕರಣಗಳು (ಸಮತೋಲನ)"
+
+route_keywords:
+  - math
+  - maths
+  - equation
+  - equations
+  - algebra
+  - x
+  - balance
+  - சமன்பாடு
+  - கணிதம்
+  - समीकरण
+  - गणित
+  - ಸಮೀಕರಣ
+  - ಗಣಿತ
+
+diagnostic:
+  - sub_id: keep_balance
+    q:
+      en: "A balance scale is level. If you add 3 to left, what next?"
+      ta: "ஒரு தராசு சமநிலையில் உள்ளது. இடப்பக்கம் 3 சேர்த்தால் என்ன செய்ய வேண்டும்?"
+      hi: "तराजू बराबर है। बाईं ओर 3 जोड़ें तो बराबर रखने के लिए क्या करें?"
+      kn: "ತಕ್ಕಡಿ ಸಮವಾಗಿದೆ. ಎಡಭಾಗಕ್ಕೆ 3 ಸೇರಿಸಿದರೆ ಸಮವಾಗಿಡಲು ಏನು ಮಾಡಬೇಕು?"
+    exact: [add 3 to right, both sides, வலப்பக்கம், दोनों तरफ, ಬಲಭಾಗ]
+    fuzzy_terms: []
+    correct:
+      - {all: [[add, put, keep, சேர்க்க, जोड़ें, ಸೇರಿಸಿ], [right, other, both, வல, दाईं, दोनों, ಬಲ, ಎರಡೂ]], window: 6}
+    misconceptions:
+      - id: one_side_only
+        patterns:
+          - {all: [[nothing, only left, leave, ஒன்றும் இல்லை, कुछ नहीं, ಏನೂ ಇಲ್ಲ]], window: 5}
+        counter:
+          q:
+            en: "If only the left pan gets heavier, will the scale stay level?"
+            ta: "இடது தட்டு மட்டும் கனமானால், தராசு சமமாக இருக்குமா?"
+            hi: "अगर सिर्फ बायाँ पलड़ा भारी हो, तो क्या तराजू बराबर रहेगा?"
+            kn: "ಎಡ ತಟ್ಟೆ ಮಾತ್ರ ಭಾರವಾದರೆ ತಕ್ಕಡಿ ಸಮವಾಗಿರುತ್ತದೆಯೇ?"
+          exact: ["no", "wont", "இல்லை", "नहीं", "ಇಲ್ಲ"]
+          fuzzy_terms: []
+          correct:
+            - {all: [[level, equal, balanced, சமம், बराबर, ಸಮ]], window: 5, neg: true}
+          misconceptions: []
+
+subskills:
+  - id: keep_balance
+    label:
+      en: "Do the same to both sides"
+      ta: "இரு பக்கமும் சமமாகச் செய்தல்"
+      hi: "दोनों तरफ एक जैसा करना"
+      kn: "ಎರಡೂ ಬದಿ ಒಂದೇ ರೀತಿ ಮಾಡುವುದು"
+    visual: "balance_scale.svg"
+    teach:
+      q:
+        en: "If x + 4 = 10, how do we leave x alone on the left?"
+        ta: "x + 4 = 10 எனில், இடப்பக்கம் x மட்டும் இருக்க என்ன செய்ய வேண்டும்?"
+        hi: "अगर x + 4 = 10 है, तो बाईं तरफ सिर्फ x रखने के लिए क्या करें?"
+        kn: "x + 4 = 10 ಆದರೆ, ಎಡಭಾಗದಲ್ಲಿ x ಮಾತ್ರ ಇರಲು ಏನು ಮಾಡಬೇಕು?"
+      exact: [subtract 4, minus 4, "6", கழிக்க, घटाओ, ಕಳೆಯಿರಿ]
+      fuzzy_terms: [subtract]
+      correct:
+        - {all: [[subtract, minus, remove, take, கழி, घटा, ಕಳೆ], ["4", four, நான்கு, चार, ನಾಲ್ಕು]], window: 5}
+      misconceptions: []
+      hints:
+        nudge:
+          en: "What is the opposite of adding 4 to x?"
+          ta: "x உடன் 4 கூட்டுவதற்கு எதிர் செயல் என்ன?"
+          hi: "x में 4 जोड़ने का उल्टा क्या है?"
+          kn: "x ಗೆ 4 ಕೂಡಿಸುವುದರ ವಿರುದ್ಧ ಕ್ರಿಯೆ ಯಾವುದು?"
+        analogy:
+          en: "Imagine 4 extra coins in a bag. How do you find bag weight?"
+          ta: "பையுடன் 4 நாணயங்கள் உள்ளன. பையின் எடையை மட்டும் எப்படி காண்பாய்?"
+          hi: "बैग के साथ 4 सिक्के हैं। सिर्फ बैग का वजन कैसे निकालोगे?"
+          kn: "ಚೀಲದ ಜೊತೆ 4 ನಾಣ್ಯಗಳಿವೆ. ಚೀಲದ ತೂಕ ಮಾತ್ರ ಹೇಗೆ ಕಂಡುಹಿಡಿಯುವಿ?"
+        contrast:
+          en: "To undo +4, should we add 4 or subtract 4 from both sides?"
+          ta: "+4 ஐ நீக்க, இரு பக்கமும் 4 கூட்ட வேண்டுமா அல்லது கழிக்க வேண்டுமா?"
+          hi: "+4 हटाने के लिए दोनों तरफ 4 जोड़ें या घटाएँ?"
+          kn: "+4 ತೆಗೆಯಲು ಎರಡೂ ಬದಿ 4 ಕೂಡಿಸಬೇಕಾ ಅಥವಾ ಕಳೆಯಬೇಕಾ?"
+        reveal:
+          en: "Subtract 4 from both sides so x = 6. Can you say why?"
+          ta: "இரு பக்கமும் 4 கழித்தால் x = 6 கிடைக்கும். ஏன் சொல்?"
+          hi: "दोनों तरफ 4 घटाने से x = 6 मिलता है। क्यों बताओ?"
+          kn: "ಎರಡೂ ಬದಿ 4 ಕಳೆದರೆ x = 6 ಸಿಗುತ್ತದೆ. ಏಕೆ ಹೇಳು?"
+    transfer:
+      q:
+        en: "If x + 7 = 12, what is x?"
+        ta: "x + 7 = 12 எனில், x எவ்வளவு?"
+        hi: "अगर x + 7 = 12 है, तो x कितना होगा?"
+        kn: "x + 7 = 12 ಆದರೆ x ಎಷ್ಟು?"
+      exact: ["5", five, ஐந்து, पाँच, ಐದು]
+      fuzzy_terms: []
+      correct:
+        - {all: [["5", five, ஐந்து, पाँच, ಐದು]], window: 3}
+      misconceptions: []
+
+wrap:
+  q:
+    en: "In one line, what is the golden rule of solving an equation?"
+    ta: "ஒரே வரியில், சமன்பாட்டைத் தீர்க்கும் முக்கிய விதி என்ன?"
+    hi: "एक लाइन में, समीकरण हल करने का मुख्य नियम क्या है?"
+    kn: "ಒಂದು ಸಾಲಿನಲ್ಲಿ, ಸಮೀಕರಣ ಬಿಡಿಸುವ ಮುಖ್ಯ ನಿಯಮವೇನು?"
+  nudge:
+    en: "Think about what you do to the left and right sides?"
+    ta: "இடது மற்றும் வலது பக்கங்களுக்கு என்ன செய்கிறோம்?"
+    hi: "बाएँ और दाएँ दोनों तरफ क्या करते हैं?"
+    kn: "ಎಡ ಮತ್ತು ಬಲ ಬದಿಗಳಿಗೆ ಏನು ಮಾಡುತ್ತೇವೆ?"
+  must_include:
+    - [both, same, equal, இரு, சம, दोनों, बराबर, ಎರಡೂ, ಸಮ]
+    - [side, sides, பக்கம், तरफ, ಬದಿ]
+
+samples:
+  - label:
+      en: "Sample: Correct (subtract 4 from both sides)"
+      ta: "மாதிரி: சரியான பதில் (இரு பக்கமும் 4 கழிக்க)"
+      hi: "नमूना: सही उत्तर (दोनों तरफ 4 घटाएँ)"
+      kn: "ಮಾದರಿ: ಸರಿ ಉತ್ತರ (ಎರಡೂ ಬದಿ 4 ಕಳೆಯಿರಿ)"
+    text:
+      en: "Subtract 4 from both sides to keep it balanced"
+      ta: "சமமாக இருக்க இரு பக்கமும் 4 கழிக்க வேண்டும்"
+      hi: "संतुलन रखने के लिए दोनों तरफ 4 घटाएँ"
+      kn: "ಸಮವಾಗಿಡಲು ಎರಡೂ ಬದಿ 4 ಕಳೆಯಬೇಕು"

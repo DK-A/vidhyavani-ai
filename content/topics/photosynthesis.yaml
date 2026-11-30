@@ -1,0 +1,241 @@
+id: photosynthesis
+subject: Science
+tier: flagship
+review:
+  en: {signed: false, reviewer: "", date: ""}
+  ta: {signed: false, reviewer: "", date: ""}
+  hi: {signed: false, reviewer: "", date: ""}
+  kn: {signed: false, reviewer: "", date: ""}
+
+title:
+  en: "How Plants Make Food"
+  ta: "தாவரங்கள் உணவு தயாரிப்பு"
+  hi: "पौधे भोजन कैसे बनाते हैं"
+  kn: "ಸಸ್ಯಗಳು ಆಹಾರ ಹೇಗೆ ತಯಾರಿಸುತ್ತವೆ"
+
+route_keywords:
+  - plant
+  - plants
+  - leaf
+  - leaves
+  - photosynthesis
+  - sunlight
+  - chlorophyll
+  - தாவரம்
+  - இலை
+  - சூரிய
+  - पौधा
+  - पत्ता
+  - प्रकाश
+  - ಸಸ್ಯ
+  - ಎಲೆ
+
+diagnostic:
+  - sub_id: sunlight_need
+    q:
+      en: "If a green plant sits in a dark cupboard, why does it weaken?"
+      ta: "ஒரு பச்சைச் செடி இருண்ட அலமாரியில் இருந்தால் ஏன் வாடுகிறது?"
+      hi: "अगर हरा पौधा अंधेरी अलमारी में रहे, तो वह कमजोर क्यों हो जाता है?"
+      kn: "ಹಸಿರು ಸಸ್ಯ ಕತ್ತಲೆಯ ಕಬೋರ್ಡ್‌ನಲ್ಲಿಟ್ಟರೆ ಏಕೆ ಬಾಡುತ್ತದೆ?"
+    exact: [sunlight, light, sun, சூரிய ஒளி, ஒளி, धूप, रोशनी, सूर्य, ಬಿಸಿಲು, ಬೆಳಕು]
+    fuzzy_terms: [sunlight]
+    correct:
+      - {all: [[no, without, lacks, இல்லை, बिना, ಇಲ್ಲದೆ], [sunlight, light, sun, ஒளி, धूप, रोशनी, ಬೆಳಕು]], window: 6}
+      - {all: [[needs, need, uses, தேவை, चाहिए, ಬೇಕು], [sunlight, light, sun, ஒளி, धूप, ಬೆಳಕು]], window: 6}
+    misconceptions:
+      - id: soil_food
+        patterns:
+          - {all: [[soil, roots, water, மண், வேர், मिट्टी, जड़, ಮಣ್ಣು, ಬೇರು], [food, eat, உணவு, खाना, ಆಹಾರ]], window: 6}
+        counter:
+          q:
+            en: "Roots drink water, not ready food. Where does the plant make food?"
+            ta: "வேர்கள் தண்ணீரை மட்டுமே எடுக்கும். செடி உணவை எங்கே தயாரிக்கிறது?"
+            hi: "जड़ें पानी लेती हैं, बना खाना नहीं। पौधा भोजन कहाँ बनाता है?"
+            kn: "ಬೇರುಗಳು ನೀರು ಮಾತ್ರ ಹೀರುತ್ತವೆ. ಸಸ್ಯ ಆಹಾರವನ್ನು ಎಲ್ಲಿ ತಯಾರಿಸುತ್ತದೆ?"
+          exact: [leaf, leaves, இலை, இலைகள், पत्ती, पत्ते, पत्ता, ಎಲೆ, ಎಲೆಗಳು]
+          fuzzy_terms: []
+          correct:
+            - {all: [[leaf, leaves, green, இலை, पत्ती, पत्ता, ಎಲೆ]], window: 4}
+          misconceptions: []
+
+  - sub_id: leaf_inputs
+    q:
+      en: "Besides sunlight and water, what gas from air do leaves take in?"
+      ta: "சூரிய ஒளி, நீருடன் இலைகள் காற்றிலிருந்து எந்த வாயுவை எடுக்கின்றன?"
+      hi: "धूप और पानी के अलावा, पत्तियाँ हवा से कौन सी गैस लेती हैं?"
+      kn: "ಬಿಸಿಲು ಮತ್ತು ನೀರಿನ ಜೊತೆಗೆ ಎಲೆಗಳು ಗಾಳಿಯಿಂದ ಯಾವ ಅನಿಲ ಪಡೆಯುತ್ತವೆ?"
+    exact: [co2, carbon dioxide, கார்பன் டை ஆக்சைடு, कार्बन डाइऑक्साइड, ಕಾರ್ಬನ್ ಡೈಆಕ್ಸೈಡ್]
+    fuzzy_terms: []
+    correct:
+      - {all: [[carbon, co2, கார்பன், कार्बन, ಕಾರ್ಬನ್]], window: 4}
+    misconceptions:
+      - id: oxygen_in
+        patterns:
+          - {all: [[oxygen, o2, ஆக்ஸிஜன், ऑक्सीजन, ಆಕ್ಸಿಜನ್]], window: 4}
+        counter:
+          q:
+            en: "Leaves release oxygen for us! Which gas do they breathe IN instead?"
+            ta: "இலைகள் நமக்கு ஆக்ஸிஜனைத் தருகின்றன! அவை உள்ளே எடுக்கும் வாயு எது?"
+            hi: "पत्तियाँ हमें ऑक्सीजन देती हैं! वे अंदर कौन सी गैस लेती हैं?"
+            kn: "ಎಲೆಗಳು ನಮಗೆ ಆಕ್ಸಿಜನ್ ಕೊಡುತ್ತವೆ! ಅವು ಒಳಗೆ ತೆಗೆದುಕೊಳ್ಳುವ ಅನಿಲ ಯಾವುದು?"
+          exact: [co2, carbon dioxide, கார்பன் டை ஆக்சைடு, कार्बन डाइऑक्साइड, ಕಾರ್ಬನ್ ಡೈಆಕ್ಸೈಡ್]
+          fuzzy_terms: []
+          correct:
+            - {all: [[carbon, co2, கார்பன், कार्बन, ಕಾರ್ಬನ್]], window: 4}
+          misconceptions: []
+
+subskills:
+  - id: sunlight_need
+    label:
+      en: "Sunlight powers food-making"
+      ta: "சூரிய ஒளியே உணவு தயாரிப்பு சக்தி"
+      hi: "धूप से भोजन बनता है"
+      kn: "ಬಿಸಿಲು ಆಹಾರ ತಯಾರಿಕೆಗೆ ಶಕ್ತಿ"
+    visual: "leaf_sunlight.svg"
+    teach:
+      q:
+        en: "Why do leaves need sunlight to turn water and gas into sugar?"
+        ta: "நீரையும் வாயுவையும் சர்க்கரையாக மாற்ற இலைகளுக்கு சூரிய ஒளி ஏன் தேவை?"
+        hi: "पानी और गैस को चीनी बनाने के लिए पत्तियों को धूप क्यों चाहिए?"
+        kn: "ನೀರು ಮತ್ತು ಅನಿಲವನ್ನು ಸಕ್ಕರೆಯಾಗಿ ಮಾಡಲು ಎಲೆಗಳಿಗೆ ಬಿಸಿಲು ಏಕೆ ಬೇಕು?"
+      exact: [energy, power, ஆற்றல், சக்தி, ऊर्जा, ताकत, ಶಕ್ತಿ]
+      fuzzy_terms: [energy]
+      correct:
+        - {all: [[gives, provides, source, தரும், देती, ಕೊಡುತ್ತದೆ], [energy, power, heat, ஆற்றல், ऊर्जा, ಶಕ್ತಿ]], window: 6}
+        - {all: [[energy, power, ஆற்றல், ऊर्जा, ಶಕ್ತಿ], [make, cook, food, தயாரிக்க, बनाने, ಮಾಡಲು]], window: 6}
+      misconceptions:
+        - id: soil_food
+          patterns:
+            - {all: [[soil, மண், मिट्टी, ಮಣ್ಣು], [food, உணவு, खाना, ಆಹಾರ]], window: 5}
+          counter:
+            q:
+              en: "Soil gives minerals, not energy. What shines from above to power leaves?"
+              ta: "மண் தாதுக்களைத் தரும், சக்தி அல்ல. மேலிருந்து இலைகளுக்கு சக்தி தருவது எது?"
+              hi: "मिट्टी खनिज देती है, ऊर्जा नहीं। ऊपर से पत्तियों को ऊर्जा कौन देता है?"
+              kn: "ಮಣ್ಣು ಖನಿಜ ಕೊಡುತ್ತದೆ, ಶಕ್ತಿ ಅಲ್ಲ. ಮೇಲಿಂದ ಎಲೆಗಳಿಗೆ ಶಕ್ತಿ ಕೊಡುವುದು ಯಾವುದು?"
+            exact: [sun, sunlight, சூரியன், சூரிய ஒளி, सूरज, धूप, ಸೂರ್ಯ, ಬಿಸಿಲು]
+            fuzzy_terms: [sunlight]
+            correct:
+              - {all: [[sun, sunlight, light, சூரிய, ஒளி, सूरज, धूप, ಸೂರ್ಯ, ಬಿಸಿಲು]], window: 4}
+            misconceptions: []
+      hints:
+        nudge:
+          en: "Cooking needs heat energy from a stove. What gives a leaf energy?"
+          ta: "சமைக்க அடுப்பு சக்தி தேவை. இலைக்கு சக்தி தருவது எது?"
+          hi: "खाना पकाने को आँच चाहिए। पत्ती को ऊर्जा कौन देता है?"
+          kn: "ಅಡುಗೆಗೆ ಬೆಂಕಿ ಶಕ್ತಿ ಬೇಕು. ಎಲೆಗೆ ಶಕ್ತಿ ಕೊಡುವುದು ಯಾವುದು?"
+        analogy:
+          en: "Like a solar panel charging a battery, green leaves catch what?"
+          ta: "சோலார் பேனல் போல, பச்சை இலைகள் எதைப் பிடிக்கின்றன?"
+          hi: "सोलर पैनल की तरह, हरी पत्तियाँ क्या पकड़ती हैं?"
+          kn: "ಸೋಲಾರ್ ಪ್ಯಾನೆಲ್‌ನಂತೆ ಹಸಿರು ಎಲೆಗಳು ಏನನ್ನು ಹಿಡಿಯುತ್ತವೆ?"
+        contrast:
+          en: "In dark vs sunlight: which leaf has energy to make food?"
+          ta: "இருட்டில் உள்ள இலையா, வெயிலில் உள்ள இலையா உணவு தயாரிக்கும்?"
+          hi: "अंधेरे में या धूप में: किस पत्ती के पास भोजन बनाने की ऊर्जा है?"
+          kn: "ಕತ್ತಲೆಯಲ್ಲೋ ಬಿಸಿಲಲ್ಲೋ: ಯಾವ ಎಲೆಗೆ ಆಹಾರ ಮಾಡುವ ಶಕ್ತಿ ಇದೆ?"
+        reveal:
+          en: "Sunlight gives energy for leaves to make food. Say why in your words?"
+          ta: "சூரிய ஒளி இலைகளுக்கு உணவு தயாரிக்க சக்தி தருகிறது. ஏன் என்று சொல்?"
+          hi: "धूप पत्तियों को भोजन बनाने की ऊर्जा देती है। अपने शब्दों में बताओ?"
+          kn: "ಬಿಸಿಲು ಎಲೆಗಳಿಗೆ ಆಹಾರ ಮಾಡಲು ಶಕ್ತಿ ಕೊಡುತ್ತದೆ. ನಿನ್ನ ಮಾತಲ್ಲಿ ಹೇಳು?"
+    transfer:
+      q:
+        en: "Why do tall rainforest trees grow wide leaves right at the top?"
+        ta: "காட்டு மரங்கள் ஏன் உச்சியில் அகலமான இலைகளை வளர்க்கின்றன?"
+        hi: "जंगल के ऊँचे पेड़ सबसे ऊपर चौड़े पत्ते क्यों उगाते हैं?"
+        kn: "ಕಾಡಿನ ಎತ್ತರದ ಮರಗಳು ತುದಿಯಲ್ಲಿ ಅಗಲವಾದ ಎಲೆಗಳನ್ನು ಏಕೆ ಬೆಳೆಸುತ್ತವೆ?"
+      exact: [sunlight, sun, light, சூரிய ஒளி, ஒளி, धूप, रोशनी, ಬಿಸಿಲು, ಬೆಳಕು]
+      fuzzy_terms: [sunlight]
+      correct:
+        - {all: [[catch, get, reach, பெற, पाने, ಪಡೆಯಲು], [sunlight, sun, light, ஒளி, धूप, ಬಿಸಿಲು, ಬೆಳಕು]], window: 6}
+      misconceptions: []
+
+  - id: leaf_inputs
+    label:
+      en: "Air, water & chlorophyll work together"
+      ta: "காற்று, நீர் & பச்சையம் இணைந்து செயல்"
+      hi: "हवा, पानी और क्लोरोफिल साथ काम करते हैं"
+      kn: "ಗಾಳಿ, ನೀರು ಮತ್ತು ಪತ್ರಹರಿತ್ತು ಒಟ್ಟಿಗೆ ಕೆಲಸ"
+    visual: "leaf_sunlight.svg"
+    teach:
+      q:
+        en: "Why are food-making leaves green instead of white or brown?"
+        ta: "உணவு தயாரிக்கும் இலைகள் வெள்ளையாக இல்லாமல் ஏன் பச்சையாக உள்ளன?"
+        hi: "भोजन बनाने वाली पत्तियाँ सफेद नहीं, हरी क्यों होती हैं?"
+        kn: "ಆಹಾರ ತಯಾರಿಸುವ ಎಲೆಗಳು ಬಿಳಿಯಾಗಿಲ್ಲದೆ ಏಕೆ ಹಸಿರಾಗಿರುತ್ತವೆ?"
+      exact: [chlorophyll, பச்சையம், क्लोरोफिल, ಕ್ಲೋರೋಫಿಲ್, ಪತ್ರಹರಿತ್ತು]
+      fuzzy_terms: [chlorophyll]
+      correct:
+        - {all: [[chlorophyll, green pigment, பச்சையம், क्लोरोफिल, ಕ್ಲೋರೋಫಿಲ್, ಪತ್ರಹರಿತ್ತು]], window: 5}
+      misconceptions: []
+      hints:
+        nudge:
+          en: "There is a green helper inside leaves that traps sunlight. Name it?"
+          ta: "இலைக்குள் சூரிய ஒளியைப் பிடிக்கும் பச்சை நிறப் பொருள் எது?"
+          hi: "पत्ती के अंदर धूप पकड़ने वाला हरा तत्व कौन सा है?"
+          kn: "ಎಲೆಯ ಒಳಗೆ ಬಿಸಿಲನ್ನು ಹಿಡಿಯುವ ಹಸಿರು ವಸ್ತು ಯಾವುದು?"
+        analogy:
+          en: "Like a green solar-catcher inside the leaf—starts with 'chloro'?"
+          ta: "சூரிய ஒளியைப் பிடிக்கும் பச்சை நிறம் — 'பச்சையம்' (chlorophyll)?"
+          hi: "पत्ती का हरा सोलर-कैचर — क्या उसे क्लोरोफिल कहते हैं?"
+          kn: "ಎಲೆಯ ಹಸಿರು ಸೋಲಾರ್-ಕ್ಯಾಚರ್ — ಅದನ್ನು ಕ್ಲೋರೋಫಿಲ್ ಎನ್ನುತ್ತಾರಾ?"
+        contrast:
+          en: "Can a dry brown fallen leaf trap sunlight like a green leaf?"
+          ta: "காய்ந்த பழுப்பு இலை பச்சை இலை போல சூரிய ஒளியைப் பிடிக்குமா?"
+          hi: "क्या सूखा भूरा पत्ता हरे पत्ते की तरह धूप पकड़ सकता है?"
+          kn: "ಒಣಗಿದ ಕಂದು ಎಲೆ ಹಸಿರು ಎಲೆಯಂತೆ ಬಿಸಿಲನ್ನು ಹಿಡಿಯುತ್ತದೆಯೇ?"
+        reveal:
+          en: "Green chlorophyll traps sunlight so leaves can make food. Can you repeat?"
+          ta: "பச்சையம் சூரிய ஒளியைப் பிடித்து உணவு தயாரிக்கிறது. திரும்பச் சொல்?"
+          hi: "क्लोरोफिल धूप पकड़कर भोजन बनाने में मदद करता है। दोहराओ?"
+          kn: "ಕ್ಲೋರೋಫಿಲ್ ಬಿಸಿಲನ್ನು ಹಿಡಿದು ಆಹಾರ ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಹೇಳು?"
+    transfer:
+      q:
+        en: "Why do indoor money plants stay healthier near a bright window?"
+        ta: "வீட்டிற்குள் இருக்கும் செடிகள் ஜன்னல் அருகே ஏன் நன்றாக வளர்கின்றன?"
+        hi: "घर के अंदर के पौधे खिड़की के पास ज्यादा स्वस्थ क्यों रहते हैं?"
+        kn: "ಮನೆಯ ಒಳಗಿನ ಸಸ್ಯಗಳು ಕಿಟಕಿಯ ಹತ್ತಿರ ಏಕೆ ಚೆನ್ನಾಗಿ ಬೆಳೆಯುತ್ತವೆ?"
+      exact: [sunlight, light, ஒளி, சூரிய ஒளி, धूप, रोशनी, ಬಿಸಿಲು, ಬೆಳಕು]
+      fuzzy_terms: [sunlight]
+      correct:
+        - {all: [[sunlight, light, sun, ஒளி, धूप, रोशनी, ಬಿಸಿಲು, ಬೆಳಕು]], window: 5}
+      misconceptions: []
+
+wrap:
+  q:
+    en: "In one sentence, what three things does a leaf need to make food?"
+    ta: "ஒரே வரியில், இலை உணவு தயாரிக்கத் தேவையான மூன்று பொருட்கள் எவை?"
+    hi: "एक वाक्य में, पत्ती को भोजन बनाने के लिए कौन सी तीन चीज़ें चाहिए?"
+    kn: "ಒಂದೇ ವಾಕ್ಯದಲ್ಲಿ, ಎಲೆಗೆ ಆಹಾರ ತಯಾರಿಸಲು ಬೇಕಾದ ಮೂರು ವಸ್ತುಗಳು ಯಾವುವು?"
+  nudge:
+    en: "Hint: think of sky, rain, and air?"
+    ta: "குறிப்பு: வானம், மழை, காற்று — இவற்றில் எவை?"
+    hi: "संकेत: सूरज, पानी और हवा में से सोचो?"
+    kn: "ಸುಳಿವು: ಸೂರ್ಯ, ನೀರು ಮತ್ತು ಗಾಳಿಯಲ್ಲಿ ಯೋಚಿಸು?"
+  must_include:
+    - [sunlight, sun, light, சூரிய, ஒளி, धूप, सूरज, ಬಿಸಿಲು, ಬೆಳಕು]
+    - [water, நீர், தண்ணீர், पानी, ನೀರು]
+    - [carbon, co2, air, கார்பன், காற்று, कार्बन, हवा, ಕಾರ್ಬನ್, ಗಾಳಿ]
+
+samples:
+  - label:
+      en: "Sample: Misconception (food from soil)"
+      ta: "மாதிரி: தவறான புரிதல் (மண்ணிலிருந்து உணவு)"
+      hi: "नमूना: गलत धारणा (मिट्टी से भोजन)"
+      kn: "ಮಾದರಿ: ತಪ್ಪು ಕಲ್ಪನೆ (ಮಣ್ಣಿನಿಂದ ಆಹಾರ)"
+    text:
+      en: "Plants eat food directly from the soil through roots"
+      ta: "வேர்கள் மூலம் மண்ணிலிருந்து நேரடியாக உணவு சாப்பிடுகின்றன"
+      hi: "पौधे जड़ों से मिट्टी का खाना सीधे खाते हैं"
+      kn: "ಸಸ್ಯಗಳು ಬೇರುಗಳ ಮೂಲಕ ಮಣ್ಣಿನಿಂದಲೇ ಆಹಾರ ತಿನ್ನುತ್ತವೆ"
+  - label:
+      en: "Sample: Correct (needs sunlight)"
+      ta: "மாதிரி: சரியான பதில் (சூரிய ஒளி தேவை)"
+      hi: "नमूना: सही उत्तर (धूप चाहिए)"
+      kn: "ಮಾದರಿ: ಸರಿ ಉತ್ತರ (ಬಿಸಿಲು ಬೇಕು)"
+    text:
+      en: "It lacks sunlight so it cannot make food"
+      ta: "சூரிய ஒளி இல்லாததால் உணவு தயாரிக்க முடியாது"
+      hi: "धूप नहीं मिलने से वह भोजन नहीं बना पाता"
+      kn: "ಬಿಸಿಲು ಇಲ್ಲದ ಕಾರಣ ಆಹಾರ ತಯಾರಿಸಲು ಆಗುವುದಿಲ್ಲ"

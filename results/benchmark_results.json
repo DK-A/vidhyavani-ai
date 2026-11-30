@@ -1,0 +1,33 @@
+{
+  "near_miss_total": 47,
+  "near_miss_rejected_correct": 47,
+  "near_miss_safety_pct": 100.0,
+  "topics_count": 4,
+  "languages": [
+    "en",
+    "ta",
+    "hi",
+    "kn"
+  ],
+  "audio_clips_by_lang": {
+    "en": 112,
+    "ta": 112,
+    "hi": 111,
+    "kn": 111
+  },
+  "audio_mb_by_lang": {
+    "en": 4.13,
+    "ta": 4.8,
+    "hi": 4.44,
+    "kn": 5.15
+  },
+  "total_audio_clips": 446,
+  "total_audio_mb": 18.52,
+  "median_latency_ms": {
+    "GET /api/health": 4.47,
+    "GET /api/config": 5.71,
+    "POST /api/route": 6.25,
+    "POST /api/turn": 7.57,
+    "GET /api/summary": 8.2
+  }
+}

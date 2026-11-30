@@ -1,0 +1,139 @@
+id: force_pressure
+subject: Science
+tier: beta
+review:
+  en: {signed: false, reviewer: "", date: ""}
+  ta: {signed: false, reviewer: "", date: ""}
+  hi: {signed: false, reviewer: "", date: ""}
+  kn: {signed: false, reviewer: "", date: ""}
+
+title:
+  en: "Force & Pressure"
+  ta: "விசை மற்றும் அழுத்தம்"
+  hi: "बल और दाब"
+  kn: "ಬಲ ಮತ್ತು ಒತ್ತಡ"
+
+route_keywords:
+  - force
+  - pressure
+  - knife
+  - sharp
+  - blunt
+  - area
+  - விசை
+  - அழுத்தம்
+  - கத்தி
+  - बल
+  - दाब
+  - चाकू
+  - ಬಲ
+  - ಒತ್ತಡ
+  - ಚಾಕು
+
+diagnostic:
+  - sub_id: area_pressure
+    q:
+      en: "Why does a sharp knife cut an apple easier than a blunt one?"
+      ta: "மழுங்கிய கத்தியை விட கூர்மையான கத்தி ஆப்பிளை ஏன் எளிதாக வெட்டுகிறது?"
+      hi: "कुंद चाकू से ज़्यादा आसानी से तेज़ चाकू सेब क्यों काटता है?"
+      kn: "ಮೊಂಡು ಚಾಕುವಿಗಿಂತ ಚೂಪಾದ ಚಾಕು ಸೇಬನ್ನು ಏಕೆ ಸುಲಭವಾಗಿ ಕತ್ತರಿಸುತ್ತದೆ?"
+    exact: [less area, small area, high pressure, சிறிய பரப்பு, அதிக அழுத்தம், कम क्षेत्रफल, ज्यादा दाब, ಕಡಿಮೆ ವಿಸ್ತೀರ್ಣ, ಹೆಚ್ಚು ಒತ್ತಡ]
+    fuzzy_terms: [pressure]
+    correct:
+      - {all: [[less, small, smaller, thin, சிறிய, குறைந்த, कम, पतला, ಕಡಿಮೆ, ಚಿಕ್ಕ], [area, surface, edge, பரப்பு, क्षेत्रफल, सतह, ವಿಸ್ತೀರ್ಣ]], window: 6}
+      - {all: [[more, high, higher, அதிக, ज्यादा, ಹೆಚ್ಚು], [pressure, அழுத்தம், दाब, ಒತ್ತಡ]], window: 5}
+    misconceptions:
+      - id: more_force
+        patterns:
+          - {all: [[more, heavier, extra, அதிக, ज्यादा, ಹೆಚ್ಚು], [force, weight, strength, விசை, எடை, बल, ताकत, ಬಲ]], window: 5}
+        counter:
+          q:
+            en: "If your hand pushes both knives with the same force, what changed?"
+            ta: "உன் கை ஒரே விசையுடன் அழுத்தினால், இரண்டு கத்தியிலும் மாறியது எது?"
+            hi: "अगर तुम्हारा हाथ दोनों पर बराबर बल लगाए, तो क्या बदला?"
+            kn: "ನಿಮ್ಮ ಕೈ ಎರಡಕ್ಕೂ ಒಂದೇ ಬಲ ಹಾಕಿದರೆ, ಬದಲಾಗಿದ್ದು ಏನು?"
+          exact: [area, edge, sharpness, பரப்பு, முனை, क्षेत्रफल, धार, ವಿಸ್ತೀರ್ಣ, ಅಂಚು]
+          fuzzy_terms: []
+          correct:
+            - {all: [[area, edge, surface, thin, பரப்பு, முனை, क्षेत्रफल, धार, ವಿಸ್ತೀರ್ಣ]], window: 5}
+          misconceptions: []
+
+subskills:
+  - id: area_pressure
+    label:
+      en: "Smaller area gives higher pressure"
+      ta: "குறைந்த பரப்பில் அதிக அழுத்தம்"
+      hi: "कम क्षेत्रफल से अधिक दाब"
+      kn: "ಕಡಿಮೆ ವಿಸ್ತೀರ್ಣದಲ್ಲಿ ಹೆಚ್ಚು ಒತ್ತಡ"
+    visual: "force_area.svg"
+    teach:
+      q:
+        en: "When force stays the same, what happens to pressure if area shrinks?"
+        ta: "விசை மாறாமல் இருந்து, பரப்பு குறைந்தால் அழுத்தம் என்ன ஆகும்?"
+        hi: "बल समान रहे और क्षेत्रफल घटे, तो दाब पर क्या असर होगा?"
+        kn: "ಬಲ ಒಂದೇ ಇದ್ದು ವಿಸ್ತೀರ್ಣ ಕಡಿಮೆಯಾದರೆ ಒತ್ತಡ ಏನಾಗುತ್ತದೆ?"
+      exact: [increases, higher, more, rises, அதிகமாகும், கூடும், बढ़ता, ज्यादा, ಹೆಚ್ಚಾಗುತ್ತದೆ]
+      fuzzy_terms: [increases]
+      correct:
+        - {all: [[pressure, அழுத்தம், दाब, ಒತ್ತಡ], [increases, higher, more, rises, grows, அதிக, கூடும், बढ़, ಹೆಚ್ಚ]], window: 6}
+      misconceptions: []
+      hints:
+        nudge:
+          en: "Does concentrating the same push on a tiny point feel stronger?"
+          ta: "ஒரே அழுத்தத்தை ஒரு சிறிய புள்ளியில் வைத்தால் தாக்கம் அதிகமாகுமா?"
+          hi: "एक ही धक्के को छोटे बिंदु पर लगाने से असर ज़्यादा होगा?"
+          kn: "ಒಂದೇ ಒತ್ತುವಿಕೆಯನ್ನು ಚಿಕ್ಕ ಬಿಂದುವಿನಲ್ಲಿ ಹಾಕಿದರೆ ಪರಿಣಾಮ ಹೆಚ್ಚಾಗುತ್ತದೆಯೇ?"
+        analogy:
+          en: "Compare a flat shoe versus a pointed heel on soft sand. Which sinks?"
+          ta: "மென்மையான மணலில் தட்டையான செருப்பா, கூரான குதிகாலா எது உள்ளே இறங்கும்?"
+          hi: "गीली रेत पर चपटी चप्पल या नुकीली एड़ी — कौन धँसेगी?"
+          kn: "ಮರಳಿನಲ್ಲಿ ಸಮತಟ್ಟಾದ ಚಪ್ಪಲಿಯೋ ಚೂಪಾದ ಹೀಲೋ — ಯಾವುದು ಒಳಗೆ ಹೋಗುತ್ತದೆ?"
+        contrast:
+          en: "Smaller contact area: does pressure go up or go down?"
+          ta: "தொடும் பரப்பு குறைந்தால்: அழுத்தம் கூடுமா அல்லது குறையுமா?"
+          hi: "छूने का क्षेत्रफल कम होने पर दाब बढ़ेगा या घटेगा?"
+          kn: "ತಾಕುವ ವಿಸ್ತೀರ್ಣ ಕಡಿಮೆಯಾದರೆ ಒತ್ತಡ ಹೆಚ್ಚುತ್ತದೆಯೋ ಕಡಿಮೆಯಾಗುತ್ತದೆಯೋ?"
+        reveal:
+          en: "Smaller area concentrates force, so pressure increases. Say why in your words?"
+          ta: "குறைந்த பரப்பு விசையைக் குவிப்பதால் அழுத்தம் கூடும். ஏன் சொல்?"
+          hi: "कम क्षेत्रफल से दाब बढ़ता है। अपने शब्दों में बताओ?"
+          kn: "ಕಡಿಮೆ ವಿಸ್ತೀರ್ಣದಿಂದ ಒತ್ತಡ ಹೆಚ್ಚುತ್ತದೆ. ನಿನ್ನ ಮಾತಲ್ಲಿ ಹೇಳು?"
+    transfer:
+      q:
+        en: "Why do heavy school bags have wide shoulder straps instead of thin strings?"
+        ta: "கனமான பள்ளிப் பைகளுக்கு மெல்லிய கயிறு இல்லாமல் அகலமான பட்டை ஏன்?"
+        hi: "भारी स्कूल बैग में पतली डोरी की जगह चौड़ी पट्टी क्यों होती है?"
+        kn: "ಭಾರವಾದ ಶಾಲಾ ಬ್ಯಾಗ್‌ಗಳಿಗೆ ತೆಳುವಾದ ದಾರದ ಬದಲು ಅಗಲವಾದ ಪಟ್ಟಿ ಏಕೆ?"
+      exact: [less pressure, more area, wide area, அழுத்தம் குறையும், பரப்பு அதிகம், दाब कम, क्षेत्रफल ज्यादा, ಒತ್ತಡ ಕಡಿಮೆ]
+      fuzzy_terms: [pressure]
+      correct:
+        - {all: [[wide, more, larger, bigger, அகல, அதிக, चौड़ी, ज्यादा, ಅಗಲ, ಹೆಚ್ಚು], [area, surface, பரப்பு, क्षेत्रफल, ವಿಸ್ತೀರ್ಣ]], window: 6}
+        - {all: [[less, lower, reduce, reduces, குறை, कम, ಕಡಿಮೆ], [pressure, pain, அழுத்தம், दाब, ಒತ್ತಡ]], window: 6}
+      misconceptions: []
+
+wrap:
+  q:
+    en: "In one line, how are contact area and pressure related?"
+    ta: "ஒரே வரியில், தொடும் பரப்பும் அழுத்தமும் எப்படித் தொடர்புடையவை?"
+    hi: "एक लाइन में, क्षेत्रफल और दाब का क्या संबंध है?"
+    kn: "ಒಂದು ಸಾಲಿನಲ್ಲಿ, ವಿಸ್ತೀರ್ಣ ಮತ್ತು ಒತ್ತಡಕ್ಕೆ ಏನು ಸಂಬಂಧ?"
+  nudge:
+    en: "When area gets smaller, what happens to pressure?"
+    ta: "பரப்பு குறையும்போது அழுத்தம் என்ன ஆகும்?"
+    hi: "क्षेत्रफल कम होने पर दाब क्या होता है?"
+    kn: "ವಿಸ್ತೀರ್ಣ ಕಡಿಮೆಯಾದಾಗ ಒತ್ತಡ ಏನಾಗುತ್ತದೆ?"
+  must_include:
+    - [area, surface, பரப்பு, क्षेत्रफल, ವಿಸ್ತೀರ್ಣ]
+    - [pressure, அழுத்தம், दाब, ಒತ್ತಡ]
+
+samples:
+  - label:
+      en: "Sample: Correct (smaller area = higher pressure)"
+      ta: "மாதிரி: சரியான பதில் (குறைந்த பரப்பு)"
+      hi: "नमूना: सही उत्तर (कम क्षेत्रफल)"
+      kn: "ಮಾದರಿ: ಸರಿ ಉತ್ತರ (ಕಡಿಮೆ ವಿಸ್ತೀರ್ಣ)"
+    text:
+      en: "Smaller edge area creates higher pressure to cut"
+      ta: "குறைந்த பரப்பு அதிக அழுத்தத்தைத் தருவதால் வெட்டுகிறது"
+      hi: "कम क्षेत्रफल से ज़्यादा दाब बनता है"
+      kn: "ಕಡಿಮೆ ವಿಸ್ತೀರ್ಣದಿಂದ ಹೆಚ್ಚು ಒತ್ತಡ ಉಂಟಾಗುತ್ತದೆ"

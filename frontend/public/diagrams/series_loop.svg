@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Series circuit with battery and two bulbs A and B in a single loop">
+  <rect width="320" height="180" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="44" y="38" width="232" height="104" rx="12" fill="none" stroke="#334155" stroke-width="4"/>
+  <!-- Battery -->
+  <rect x="30" y="72" width="28" height="36" fill="#F8FAFC"/>
+  <line x1="34" y1="84" x2="54" y2="84" stroke="#0F172A" stroke-width="4"/>
+  <line x1="39" y1="96" x2="49" y2="96" stroke="#0F172A" stroke-width="4"/>
+  <text x="16" y="94" font-size="12" font-family="sans-serif" fill="#334155">+</text>
+  <!-- Bulb A (with ?) -->
+  <circle cx="120" cy="38" r="18" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+  <text x="120" y="43" text-anchor="middle" font-size="16" font-weight="bold" font-family="sans-serif" fill="#92400E">A?</text>
+  <!-- Bulb B -->
+  <circle cx="215" cy="38" r="18" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+  <text x="215" y="43" text-anchor="middle" font-size="16" font-weight="bold" font-family="sans-serif" fill="#92400E">B</text>
+  <text x="160" y="164" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#475569">Single Loop (A and B)</text>
+</svg>

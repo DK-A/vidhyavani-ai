@@ -1,0 +1,9 @@
+{
+  "name": "VidhyaVani AI",
+  "short_name": "VidhyaVani",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F766E",
+  "description": "Voice-first Socratic tutor for first-generation students in India"
+}
