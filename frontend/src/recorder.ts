@@ -1,9 +1,28 @@
 export type DoneResult = { text: string; confidence: number | null };
 
-function encodeWav(chunks: Float32Array[], sampleRate: number): Blob {
+function downsampleTo16k(chunks: Float32Array[], inputRate: number): Float32Array {
   let totalLen = 0;
   for (const c of chunks) totalLen += c.length;
-  const buffer = new ArrayBuffer(44 + totalLen * 2);
+  const merged = new Float32Array(totalLen);
+  let off = 0;
+  for (const c of chunks) {
+    merged.set(c, off);
+    off += c.length;
+  }
+  if (inputRate <= 16000) return merged;
+  const ratio = inputRate / 16000;
+  const outLen = Math.floor(totalLen / ratio);
+  const out = new Float32Array(outLen);
+  for (let i = 0; i < outLen; i++) {
+    out[i] = merged[Math.floor(i * ratio)];
+  }
+  return out;
+}
+
+function encodeWav16k(chunks: Float32Array[], inputRate: number): Blob {
+  const samples = downsampleTo16k(chunks, inputRate);
+  const targetRate = inputRate <= 16000 ? inputRate : 16000;
+  const buffer = new ArrayBuffer(44 + samples.length * 2);
   const view = new DataView(buffer);
 
   const writeStr = (off: number, s: string) => {
@@ -11,26 +30,24 @@ function encodeWav(chunks: Float32Array[], sampleRate: number): Blob {
   };
 
   writeStr(0, "RIFF");
-  view.setUint32(4, 36 + totalLen * 2, true);
+  view.setUint32(4, 36 + samples.length * 2, true);
   writeStr(8, "WAVE");
   writeStr(12, "fmt ");
   view.setUint32(16, 16, true);
   view.setUint16(20, 1, true); // PCM
   view.setUint16(22, 1, true); // mono
-  view.setUint32(24, sampleRate, true);
-  view.setUint32(28, sampleRate * 2, true);
+  view.setUint32(24, targetRate, true);
+  view.setUint32(28, targetRate * 2, true);
   view.setUint16(32, 2, true);
   view.setUint16(34, 16, true);
   writeStr(36, "data");
-  view.setUint32(40, totalLen * 2, true);
+  view.setUint32(40, samples.length * 2, true);
 
   let offset = 44;
-  for (const c of chunks) {
-    for (let i = 0; i < c.length; i++) {
-      const s = Math.max(-1, Math.min(1, c[i]));
-      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
-      offset += 2;
-    }
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+    offset += 2;
   }
   return new Blob([buffer], { type: "audio/wav" });
 }
@@ -44,12 +61,12 @@ export function createRecorder(o: {
   onError(code: string): void;
 }) {
   const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+  const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
 
   let rec: any = null;
   let listening = false;
   let finishing = false;
   let usingWavFallback = !SR;
-  // Accumulate all finalized phrases across segments/restarts so earlier words are never lost
   let committedParts: string[] = [];
   let sessionFinals = new Map<number, string>();
   let currentInterim = "";
@@ -107,7 +124,7 @@ export function createRecorder(o: {
   const transcribeViaServer = async (chunks: Float32Array[], srRate: number): Promise<DoneResult | null> => {
     if (!chunks.length) return null;
     try {
-      const wav = encodeWav(chunks, srRate);
+      const wav = encodeWav16k(chunks, srRate);
       const res = await fetch(`/api/stt?lang=${encodeURIComponent(shortLang)}`, {
         method: "POST",
         headers: { "Content-Type": "audio/wav" },
@@ -181,21 +198,90 @@ export function createRecorder(o: {
     } catch {}
   };
 
-  const attachWavCapture = (ctx: AudioContext, src: MediaStreamAudioSourceNode) => {
-    if (processor) return;
-    sampleRate = ctx.sampleRate || 16000;
-    processor = ctx.createScriptProcessor(4096, 1, 1);
-    processor.onaudioprocess = (ev) => {
-      if (!listening) return;
-      pcmChunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)));
-    };
-    src.connect(processor);
-    processor.connect(ctx.destination);
+  const startWavFallback = async () => {
+    if (usingWavFallback && stream) return;
+    usingWavFallback = true;
+    try {
+      rec?.abort();
+    } catch {}
+    rec = null;
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      cancel();
+      o.onError("not-supported");
+      return;
+    }
+
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          noiseSuppression: true,
+          echoCancellation: true,
+          autoGainControl: true,
+        },
+      });
+      if (!listening) {
+        cleanupAudio();
+        return;
+      }
+      o.onAudioStart();
+      const AC = window.AudioContext || (window as any).webkitAudioContext;
+      if (AC) {
+        audioCtx = new AC();
+        if (audioCtx.state === "suspended") {
+          await audioCtx.resume().catch(() => {});
+        }
+        sampleRate = audioCtx.sampleRate || 16000;
+        const srcNode = audioCtx.createMediaStreamSource(stream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64;
+        srcNode.connect(analyser);
+
+        processor = audioCtx.createScriptProcessor(4096, 1, 1);
+        processor.onaudioprocess = (ev) => {
+          if (!listening) return;
+          pcmChunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)));
+        };
+        srcNode.connect(processor);
+        processor.connect(audioCtx.destination);
+
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const tick = () => {
+          if (!listening) return;
+          analyser.getByteFrequencyData(data);
+          let maxVal = 0;
+          for (let i = 0; i < data.length; i++) {
+            if (data[i] > maxVal) maxVal = data[i];
+          }
+          const level = Math.min(1, maxVal / 180);
+          o.onVolume?.(level);
+
+          const now = Date.now();
+          if (level > 0.1) {
+            heardSpeechAudio = true;
+            lastSpeechAt = now;
+          } else if (heardSpeechAudio && now - lastSpeechAt > 1400 && now - startedAt > 1800) {
+            finish();
+            return;
+          }
+          rafId = requestAnimationFrame(tick);
+        };
+        tick();
+      }
+    } catch (err: any) {
+      const name = err?.name || "";
+      cancel();
+      if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+        o.onError("not-allowed");
+      } else {
+        o.onError("audio-capture");
+      }
+    }
   };
 
-  const startSR = (audioCtxRef: AudioContext | null, srcNode: MediaStreamAudioSourceNode | null) => {
+  const startSR = () => {
     if (!SR) {
-      usingWavFallback = true;
+      void startWavFallback();
       return;
     }
     sessionFinals.clear();
@@ -204,8 +290,13 @@ export function createRecorder(o: {
     rec = new SR();
     rec.lang = o.lang;
     rec.interimResults = true;
-    rec.continuous = true;
+    // On mobile (Android/iOS), continuous=false is far more reliable and never duplicates/drops audio
+    rec.continuous = !isMobile;
     rec.maxAlternatives = 1;
+
+    rec.onaudiostart = () => {
+      o.onAudioStart();
+    };
 
     rec.onresult = (event: any) => {
       let interim = "";
@@ -224,7 +315,8 @@ export function createRecorder(o: {
       const combined = fullTranscript();
       if (combined) {
         o.onInterim(combined);
-        // Auto-finish 1.6s after user stops speaking, preserving the full multi-phrase sentence
+        // Simulate subtle visual pulse while receiving live speech
+        o.onVolume?.(0.45);
         clearTimeout(silenceTimer);
         silenceTimer = window.setTimeout(() => {
           if (listening && !finishing) finish();
@@ -240,23 +332,17 @@ export function createRecorder(o: {
         return;
       }
       if (code === "aborted" && finishing) return;
-      if (code === "no-speech") return;
-      if (audioCtxRef && srcNode) {
-        usingWavFallback = true;
-        attachWavCapture(audioCtxRef, srcNode);
-      } else {
-        cancel();
-        o.onError(code);
-      }
+      if (code === "no-speech" && restarts < 2) return;
+      // Seamless fallback to 16kHz WAV + /api/stt on Brave/Firefox/restricted Wi-Fi
+      void startWavFallback();
     };
 
     rec.onend = () => {
-      if (finishing) {
-        void deliver();
+      if (finishing || usingWavFallback) {
+        if (finishing) void deliver();
         return;
       }
       if (!listening) return;
-      // Save any finalized text from this segment before restarting
       const segs = [...sessionFinals.entries()]
         .sort((a, b) => a[0] - b[0])
         .map(([, v]) => v.trim())
@@ -266,8 +352,16 @@ export function createRecorder(o: {
       sessionFinals.clear();
       currentInterim = "";
 
+      const soFar = fullTranscript();
+      if (isMobile && soFar) {
+        // On mobile, deliver full captured phrase cleanly once utterance completes
+        finishing = true;
+        void deliver();
+        return;
+      }
+
       if (restarts++ < 3) {
-        startSR(audioCtxRef, srcNode);
+        startSR();
       } else {
         finish();
       }
@@ -276,85 +370,8 @@ export function createRecorder(o: {
     try {
       rec.start();
     } catch {
-      if (audioCtxRef && srcNode) {
-        usingWavFallback = true;
-        attachWavCapture(audioCtxRef, srcNode);
-      } else {
-        cancel();
-        o.onError("start-failed");
-      }
+      void startWavFallback();
     }
-  };
-
-  const run = async () => {
-    let srcNode: MediaStreamAudioSourceNode | null = null;
-
-    if (navigator.mediaDevices?.getUserMedia) {
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            noiseSuppression: true,
-            echoCancellation: true,
-            autoGainControl: true,
-          },
-        });
-        if (!listening) {
-          cleanupAudio();
-          return;
-        }
-        const AC = window.AudioContext || (window as any).webkitAudioContext;
-        if (AC) {
-          audioCtx = new AC();
-          if (audioCtx.state === "suspended") {
-            await audioCtx.resume().catch(() => {});
-          }
-          srcNode = audioCtx.createMediaStreamSource(stream);
-          const analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 64;
-          srcNode.connect(analyser);
-          const data = new Uint8Array(analyser.frequencyBinCount);
-
-          const tick = () => {
-            if (!listening) return;
-            analyser.getByteFrequencyData(data);
-            let maxVal = 0;
-            for (let i = 0; i < data.length; i++) {
-              if (data[i] > maxVal) maxVal = data[i];
-            }
-            const level = Math.min(1, maxVal / 180);
-            o.onVolume?.(level);
-
-            const now = Date.now();
-            if (level > 0.12) {
-              heardSpeechAudio = true;
-              lastSpeechAt = now;
-            } else if (usingWavFallback && heardSpeechAudio && now - lastSpeechAt > 1400 && now - startedAt > 1800) {
-              finish();
-              return;
-            }
-            rafId = requestAnimationFrame(tick);
-          };
-          tick();
-
-          if (usingWavFallback) {
-            attachWavCapture(audioCtx, srcNode);
-          }
-        }
-      } catch (err: any) {
-        const name = err?.name || "";
-        cancel();
-        if (name === "NotAllowedError" || name === "PermissionDeniedError") {
-          o.onError("not-allowed");
-        } else {
-          o.onError("audio-capture");
-        }
-        return;
-      }
-    }
-
-    if (!listening) return;
-    o.onAudioStart();
-    startSR(audioCtx, srcNode);
   };
 
   return {
@@ -371,7 +388,8 @@ export function createRecorder(o: {
       lastSpeechAt = startedAt;
       listening = true;
       finishing = false;
-      void run();
+      // Do NOT open getUserMedia simultaneously with SpeechRecognition (prevents Android/iOS mic lock!)
+      startSR();
       hardTimer = window.setTimeout(finish, 25000);
     },
     done: finish,
