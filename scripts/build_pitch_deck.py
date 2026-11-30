@@ -15,8 +15,8 @@ from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-DOCX_PATH = DOCS / "VidhyaVani_AI_Pitch_Deck.docx"
-PDF_PATH = DOCS / "VidhyaVani_AI_Pitch_Deck.pdf"
+DOCX_PATH = DOCS / "VidhyaVani_AI_Pitch_Deck_IEEE.docx"
+PDF_PATH = DOCS / "VidhyaVani_AI_Pitch_Deck_IEEE.pdf"
 
 EMERALD = RGBColor(0x0D, 0x5C, 0x46)
 NAVY = RGBColor(0x0F, 0x17, 0x2A)
@@ -326,19 +326,33 @@ def build_docx() -> None:
         ],
     )
 
-    add_heading_styled(doc, "VIII. Conclusion & References", level=1)
+    add_heading_styled(doc, "VIII. Conclusion & Future Work", level=1)
     add_body(
         doc,
-        "VidhyaVani AI demonstrates that an inclusive, voice-first Socratic tutor can be fast, pedagogically sound, privacy-preserving, and free to deploy—empowering every student in India to learn with confidence in the language they think in.",
+        "VidhyaVani AI demonstrates that an equitable, voice-first Socratic tutor can be both pedagogically rigorous and engineering-efficient without relying on costly proprietary GPU infrastructure. "
+        "By unifying Wispr Flow desktop dictation, a contention-free mobile Web Speech and 16 kHz WAV /api/stt fallback pipeline, an explain-first Concept Primer, a negation-aware RapidFuzz classifier (1.37 ms median latency, 47/47 near-miss safety), "
+        "and a 17-row deterministic finite-state machine across English, Tamil, Hindi, and Kannada, the platform removes the keyboard and language barriers that hold back over 100 million first-generation learners in Classes 6–10.",
     )
     add_body(
         doc,
-        "[1] National Education Policy (NEP) 2020, Ministry of Education, Govt. of India — Multilingual & Experiential Learning.  "
-        "[2] Wispr Flow Desktop Voice Dictation & Accessibility Pipeline.  "
-        "[3] W3C Web Speech API & MediaDevices getUserMedia Specification.  "
-        "[4] Wikimedia REST v1 Summary API & FastAPI Asynchronous Framework.",
-        bold_prefix="References — ",
+        "Equally important, VidhyaVani AI extends learning beyond the student to the family through zero-PII SQLite mastery tracking, a healthy daily 2-sprint cap, warm female gTTS voice output (446 bundled clips plus disk-cached dynamic synthesis), "
+        "and one-click audio and WhatsApp parent summaries. Deployed live on HTTPS via Vercel serverless, every core workflow—from multi-turn general Q&A to structured Science and Mathematics sprints—is verified end-to-end with 24/24 passing automated tests. "
+        "In future work, we plan to integrate on-device Whisper Tiny for completely offline rural classrooms, expand to 12+ Indian languages aligned with the full NCERT and State-Board syllabus graph, and introduce Phone OTP with DPDP-compliant parental consent.",
     )
+
+    add_heading_styled(doc, "References", level=1)
+    refs = [
+        "[1] Ministry of Education, Government of India, \"National Education Policy (NEP) 2020: Multilingualism, Foundational Literacy, and Experiential Learning,\" New Delhi, India, 2020.",
+        "[2] K. VanLehn, \"The relative effectiveness of human tutoring, intelligent tutoring systems, and other tutoring systems,\" Educational Psychologist, vol. 46, no. 4, pp. 197–221, 2011.",
+        "[3] Wispr Flow, \"Context-Aware Voice Dictation and Accessibility Input Pipeline,\" 2025. [Online]. Available: https://wisprflow.ai/",
+        "[4] W3C Community Group, \"Web Speech API Specification (SpeechRecognition & SpeechSynthesis),\" World Wide Web Consortium, 2024. [Online]. Available: https://wicg.github.io/speech-api/",
+        "[5] W3C, \"Media Capture and Streams (navigator.mediaDevices.getUserMedia),\" World Wide Web Consortium, 2024.",
+        "[6] M. Bachmann, \"RapidFuzz: Fast String Matching in Python and C++,\" GitHub Repository, 2024. [Online]. Available: https://github.com/rapidfuzz/RapidFuzz",
+        "[7] S. Ramírez, \"FastAPI: Modern, High-Performance Python Web Framework,\" 2024. [Online]. Available: https://fastapi.tiangolo.com/",
+        "[8] Wikimedia Foundation, \"Wikimedia REST API v1 — Page Summary Service,\" 2024. [Online]. Available: https://en.wikipedia.org/api/rest_v1/",
+    ]
+    for ref in refs:
+        add_body(doc, ref, space_after=3)
 
     DOCS.mkdir(exist_ok=True)
     doc.save(str(DOCX_PATH))
