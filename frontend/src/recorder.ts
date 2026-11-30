@@ -332,8 +332,7 @@ export function createRecorder(o: {
         return;
       }
       if (code === "aborted" && finishing) return;
-      if (code === "no-speech" && restarts < 2) return;
-      // Seamless fallback to 16kHz WAV + /api/stt on Brave/Firefox/restricted Wi-Fi
+      // Immediately switch to 16kHz WAV + /api/stt on Brave/Edge/restricted Wi-Fi
       void startWavFallback();
     };
 
@@ -353,8 +352,13 @@ export function createRecorder(o: {
       currentInterim = "";
 
       const soFar = fullTranscript();
-      if (isMobile && soFar) {
-        // On mobile, deliver full captured phrase cleanly once utterance completes
+      if (!soFar) {
+        // SpeechRecognition captured nothing (common on Edge/Brave/blocked networks) -> switch to WAV fallback
+        void startWavFallback();
+        return;
+      }
+
+      if (isMobile) {
         finishing = true;
         void deliver();
         return;
