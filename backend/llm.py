@@ -313,26 +313,25 @@ def explore_socratic_reply(utterance: str, lang: str, grade: str, step_idx: int)
     if step_idx >= 1:
         unsure_words = ("don't know", "dont know", "not sure", "no idea", "tell me", "explain", "idk")
         if any(u in q_lower for u in unsure_words):
-            # Look up a real explanation if they asked for one
             wiki = _fetch_wikipedia_fact(utterance)
             if wiki:
-                return f"{wiki} Does that make sense so far, or want another example?"
+                return f"Here's the key idea: {wiki} Does that make sense, or would you like an everyday example?"
             return {
-                "en": "No worries! Think of a simple everyday example around your home or school. What part feels tricky?",
-                "ta": "பரவாயில்லை! வீடு அல்லது பள்ளியில் உள்ள ஒரு எளிய உதாரணத்தை நினைத்துப் பார். எது கடினமாக உள்ளது?",
-                "hi": "कोई बात नहीं! घर या स्कूल के किसी आसान उदाहरण के बारे में सोचो। कौन-सा हिस्सा मुश्किल लग रहा है?",
-                "kn": "ಪರವಾಗಿಲ್ಲ! ಮನೆ ಅಥವಾ ಶಾಲೆಯ ಒಂದು ಸರಳ ಉದಾಹರಣೆಯನ್ನು ಯೋಚಿಸಿ. ಯಾವ ಭಾಗ ಕಷ್ಟ ಅನಿಸುತ್ತಿದೆ?",
+                "en": "Here is a quick way to picture it: energy or force always moves from where there is more to where there is less. Can you think of one everyday example of this?",
+                "ta": "இதை எளிதாகப் புரிந்துகொள்ளலாம்: ஆற்றல் அல்லது விசை எப்போதும் அதிகமான இடத்திலிருந்து குறைவான இடத்திற்குச் செல்லும். இதற்கு ஒரு அன்றாட உதாரணம் சொல்ல முடியுமா?",
+                "hi": "इसे ऐसे समझो: ऊर्जा या बल हमेशा ज़्यादा से कम की ओर जाता है। क्या आप इसका कोई रोज़मर्रा का उदाहरण सोच सकते हैं?",
+                "kn": "ಇದನ್ನು ಹೀಗೆ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ: ಶಕ್ತಿ ಅಥವಾ ಬಲ ಯಾವಾಗಲೂ ಹೆಚ್ಚಿನ ಕಡೆಯಿಂದ ಕಡಿಮೆ ಕಡೆಗೆ ಚಲಿಸುತ್ತದೆ. ಇದಕ್ಕೆ ಒಂದು ದೈನಂದಿನ ಉದಾಹರಣೆ ಹೇಳಬಲ್ಲಿರಾ?",
             }[use_lang]
 
-        # Acknowledge what the student actually said and ask a deeper question
+        # Acknowledge what the student actually said, explain a bit more, then ask Socratically
         fact = _fetch_wikipedia_fact(utterance)
         if fact:
-            return f"Good thought! {fact} How would you explain that to a friend in one line?"
+            return f"Good point! {fact} Now, how would you connect that to what you see in daily life?"
         return {
-            "en": f"Nice reasoning about \"{utterance[:40]}\"! What real-life example proves your idea?",
-            "ta": f"\"{utterance[:30]}\" பற்றிய நல்ல சிந்தனை! இதற்கு ஒரு அன்றாட உதாரணம் சொல்ல முடியுமா?",
-            "hi": f"\"{utterance[:30]}\" के बारे में बढ़िया सोच! इसका एक रोज़मर्रा का उदाहरण क्या होगा?",
-            "kn": f"\"{utterance[:30]}\" ಬಗ್ಗೆ ಒಳ್ಳೆಯ ಯೋಚನೆ! ಇದಕ್ಕೆ ಒಂದು ದೈನಂದಿನ ಉದಾಹರಣೆ ಹೇಳಬಲ್ಲಿರಾ?",
+            "en": f"Good thinking on \"{utterance[:35]}\"! That happens because every cause creates a predictable effect in nature. What do you think would change if we reversed one step?",
+            "ta": f"\"{utterance[:30]}\" பற்றிய நல்ல சிந்தனை! இயற்கையில் ஒவ்வொரு செயலுக்கும் ஒரு எதிர்வினை உண்டு. இதில் ஒரு படியை மாற்றினால் என்ன ஆகும்?",
+            "hi": f"\"{utterance[:30]}\" के बारे में बढ़िया सोच! प्रकृति में हर कारण का एक निश्चित परिणाम होता है। अगर हम एक कदम उल्टा कर दें तो क्या होगा?",
+            "kn": f"\"{utterance[:30]}\" ಬಗ್ಗೆ ಒಳ್ಳೆಯ ಯೋಚನೆ! ಪ್ರಕೃತಿಯಲ್ಲಿ ಪ್ರತಿಯೊಂದು ಕಾರಣಕ್ಕೂ ಒಂದು ಫಲಿತಾಂಶವಿರುತ್ತದೆ. ಒಂದು ಹಂತವನ್ನು ಬದಲಿಸಿದರೆ ಏನಾಗುತ್ತದೆ?",
         }[use_lang]
 
     # 4. First turn on any general topic -> Real Wikipedia fact + Socratic question!

@@ -31,6 +31,33 @@ const BCP_LANG: Record<Lang, string> = {
 
 const PHASES = ["ROUTE", "DIAGNOSE", "TEACH", "TRANSFER", "WRAP"];
 
+const TOPIC_PRIMERS: Record<string, Record<Lang, string>> = {
+  circuits_parallel: {
+    en: "Quick Concept: Electricity needs a complete closed loop to flow. Series shares one path; parallel gives each bulb its own path.",
+    ta: "சுருக்கமான விளக்கம்: மின்சாரம் பாய முழுமையான மூடிய சுற்று தேவை. தொடர் சுற்றில் ஒரே பாதை; இணை சுற்றில் தனித்தனி பாதை.",
+    hi: "मुख्य बात: बिजली बहने के लिए पूरा बंद रास्ता चाहिए। श्रेणी में एक रास्ता होता है; समानांतर में हर बल्ब का अलग रास्ता।",
+    kn: "ಸರಳ ವಿವರಣೆ: ವಿದ್ಯುತ್ ಹರಿಯಲು ಪೂರ್ಣ ಮುಚ್ಚಿದ ಮಾರ್ಗ ಬೇಕು. ಸರಣಿಯಲ್ಲಿ ಒಂದೇ ದಾರಿ; ಸಮಾನಾಂತರದಲ್ಲಿ ಪ್ರತಿ ಬಲ್ಬ್‌ಗೂ ಪ್ರತ್ಯೇಕ ದಾರಿ.",
+  },
+  photosynthesis: {
+    en: "Quick Concept: Plants make glucose (food) in green leaves using sunlight, water, and carbon dioxide, releasing oxygen.",
+    ta: "சுருக்கமான விளக்கம்: தாவரங்கள் சூரிய ஒளி, நீர் மற்றும் கார்பன் டை ஆக்சைடு மூலம் இலைகளில் உணவு தயாரித்து ஆக்ஸிஜனை வெளியிடுகின்றன.",
+    hi: "मुख्य बात: पौधे धूप, पानी और कार्बन डाइऑक्साइड से हरी पत्तियों में भोजन बनाते हैं और ऑक्सीजन छोड़ते हैं।",
+    kn: "ಸರಳ ವಿವರಣೆ: ಸಸ್ಯಗಳು ಸೂರ್ಯನ ಬೆಳಕು, ನೀರು ಮತ್ತು ಕಾರ್ಬನ್ ಡೈಆಕ್ಸೈಡ್ ಬಳಸಿ ಎಲೆಗಳಲ್ಲಿ ಆಹಾರ ತಯಾರಿಸಿ ಆಮ್ಲಜನಕ ಬಿಡುಗಡೆ ಮಾಡುತ್ತವೆ.",
+  },
+  force_pressure: {
+    en: "Quick Concept: A force is a push or pull. Pressure equals Force divided by Area — smaller area means higher pressure.",
+    ta: "சுருக்கமான விளக்கம்: விசை என்பது தள்ளுதல் அல்லது இழுத்தல். அழுத்தம் = விசை / பரப்பளவு; பரப்பளவு குறைந்தால் அழுத்தம் கூடும்.",
+    hi: "मुख्य बात: बल एक धक्का या खिंचाव है। दाब = बल / क्षेत्रफल — क्षेत्रफल कम होने पर दाब बढ़ता है।",
+    kn: "ಸರಳ ವಿವರಣೆ: ಬಲ ಎಂದರೆ ತಳ್ಳುವುದು ಅಥವಾ ಎಳೆಯುವುದು. ಒತ್ತಡ = ಬಲ / ವಿಸ್ತೀರ್ಣ — ವಿಸ್ತೀರ್ಣ ಕಡಿಮೆಯಾದರೆ ಒತ್ತಡ ಹೆಚ್ಚಾಗುತ್ತದೆ.",
+  },
+  linear_equations: {
+    en: "Quick Concept: An equation works like a balanced scale — whatever operation you do on one side, do the exact same on the other.",
+    ta: "சுருக்கமான விளக்கம்: சமன்பாடு ஒரு சமநிலையான தராசு போன்றது — ஒரு பக்கம் செய்வதை மற்ற பக்கமும் செய்ய வேண்டும்.",
+    hi: "मुख्य बात: समीकरण एक संतुलित तराजू की तरह है — जो एक तरफ करें, वही दूसरी तरफ भी करें।",
+    kn: "ಸರಳ ವಿವರಣೆ: ಸಮೀಕರಣವು ಸಮತೋಲಿತ ತಕ್ಕಡಿಯಂತಿದೆ — ಒಂದು ಬದಿ ಮಾಡಿದ ಕ್ರಿಯೆಯನ್ನೇ ಇನ್ನೊಂದು ಬದಿಯೂ ಮಾಡಬೇಕು.",
+  },
+};
+
 const DAILY_PUZZLE = {
   question: {
     en: "Two identical bulbs are connected in parallel to one battery. If one bulb breaks, what happens to the other bulb?",
@@ -714,6 +741,22 @@ export function App() {
                 </div>
 
                 <div className="center-stage">
+                  {!exploreMode && !completed && TOPIC_PRIMERS[activeTopic.id] && (
+                    <div
+                      style={{
+                        background: "#ECFDF5",
+                        border: "1px solid #A7F3D0",
+                        borderRadius: 12,
+                        padding: "10px 14px",
+                        fontSize: "0.88rem",
+                        color: "#065F46",
+                        fontWeight: 600,
+                        lineHeight: 1.45,
+                      }}
+                    >
+                      📘 {TOPIC_PRIMERS[activeTopic.id][lang] || TOPIC_PRIMERS[activeTopic.id].en}
+                    </div>
+                  )}
                   {say && (
                     <div className="question-bubble" onClick={() => stopAudio()}>
                       {feedback && <span className={`feedback-chip ${feedback.kind}`}>{feedback.text}</span>}
