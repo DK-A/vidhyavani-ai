@@ -15,8 +15,8 @@ function encodeWav(chunks: Float32Array[], sampleRate: number): Blob {
   writeStr(8, "WAVE");
   writeStr(12, "fmt ");
   view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, 1, true);
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, 1, true); // mono
   view.setUint32(24, sampleRate, true);
   view.setUint32(28, sampleRate * 2, true);
   view.setUint16(32, 2, true);
@@ -49,9 +49,13 @@ export function createRecorder(o: {
   let listening = false;
   let finishing = false;
   let usingWavFallback = !SR;
-  let finalText = "";
+  // Accumulate all finalized phrases across segments/restarts so earlier words are never lost
+  let committedParts: string[] = [];
+  let sessionFinals = new Map<number, string>();
+  let currentInterim = "";
   let finalConf = 0.92;
   let hardTimer = 0;
+  let silenceTimer = 0;
   let rafId = 0;
   let stream: MediaStream | null = null;
   let audioCtx: AudioContext | null = null;
@@ -61,10 +65,20 @@ export function createRecorder(o: {
   let heardSpeechAudio = false;
   let lastSpeechAt = 0;
   let startedAt = 0;
+  let restarts = 0;
 
   const shortLang = (o.lang || "en-IN").split("-")[0] || "en";
 
+  const fullTranscript = () => {
+    const segs = [...sessionFinals.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .map(([, v]) => v.trim())
+      .filter(Boolean);
+    return [...committedParts, ...segs, currentInterim.trim()].filter(Boolean).join(" ").trim();
+  };
+
   const cleanupAudio = () => {
+    clearTimeout(silenceTimer);
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = 0;
@@ -113,13 +127,15 @@ export function createRecorder(o: {
     finishing = false;
     listening = false;
     clearTimeout(hardTimer);
+    clearTimeout(silenceTimer);
+    const text = fullTranscript();
     const chunksCopy = pcmChunks;
     const rateCopy = sampleRate;
     pcmChunks = [];
     cleanupAudio();
 
-    if (finalText) {
-      o.onDone({ text: finalText, confidence: finalConf });
+    if (text) {
+      o.onDone({ text, confidence: finalConf });
       return;
     }
 
@@ -140,10 +156,10 @@ export function createRecorder(o: {
     finishing = true;
     listening = false;
     clearTimeout(hardTimer);
+    clearTimeout(silenceTimer);
     try {
       rec?.stop();
     } catch {}
-    // If SpeechRecognition isn't driving onend, deliver immediately
     if (usingWavFallback || !rec) {
       void deliver();
     } else {
@@ -157,6 +173,7 @@ export function createRecorder(o: {
     finishing = false;
     listening = false;
     clearTimeout(hardTimer);
+    clearTimeout(silenceTimer);
     pcmChunks = [];
     cleanupAudio();
     try {
@@ -176,10 +193,102 @@ export function createRecorder(o: {
     processor.connect(ctx.destination);
   };
 
+  const startSR = (audioCtxRef: AudioContext | null, srcNode: MediaStreamAudioSourceNode | null) => {
+    if (!SR) {
+      usingWavFallback = true;
+      return;
+    }
+    sessionFinals.clear();
+    currentInterim = "";
+
+    rec = new SR();
+    rec.lang = o.lang;
+    rec.interimResults = true;
+    rec.continuous = true;
+    rec.maxAlternatives = 1;
+
+    rec.onresult = (event: any) => {
+      let interim = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const res = event.results[i];
+        const alt = res[0];
+        if (!alt) continue;
+        if (res.isFinal) {
+          sessionFinals.set(i, alt.transcript);
+          if (alt.confidence > 0) finalConf = alt.confidence;
+        } else {
+          interim += alt.transcript + " ";
+        }
+      }
+      currentInterim = interim.trim();
+      const combined = fullTranscript();
+      if (combined) {
+        o.onInterim(combined);
+        // Auto-finish 1.6s after user stops speaking, preserving the full multi-phrase sentence
+        clearTimeout(silenceTimer);
+        silenceTimer = window.setTimeout(() => {
+          if (listening && !finishing) finish();
+        }, 1600);
+      }
+    };
+
+    rec.onerror = (err: any) => {
+      const code = err?.error || "mic-error";
+      if (code === "not-allowed" || code === "audio-capture") {
+        cancel();
+        o.onError(code);
+        return;
+      }
+      if (code === "aborted" && finishing) return;
+      if (code === "no-speech") return;
+      if (audioCtxRef && srcNode) {
+        usingWavFallback = true;
+        attachWavCapture(audioCtxRef, srcNode);
+      } else {
+        cancel();
+        o.onError(code);
+      }
+    };
+
+    rec.onend = () => {
+      if (finishing) {
+        void deliver();
+        return;
+      }
+      if (!listening) return;
+      // Save any finalized text from this segment before restarting
+      const segs = [...sessionFinals.entries()]
+        .sort((a, b) => a[0] - b[0])
+        .map(([, v]) => v.trim())
+        .filter(Boolean);
+      if (segs.length) committedParts.push(...segs);
+      if (currentInterim.trim()) committedParts.push(currentInterim.trim());
+      sessionFinals.clear();
+      currentInterim = "";
+
+      if (restarts++ < 3) {
+        startSR(audioCtxRef, srcNode);
+      } else {
+        finish();
+      }
+    };
+
+    try {
+      rec.start();
+    } catch {
+      if (audioCtxRef && srcNode) {
+        usingWavFallback = true;
+        attachWavCapture(audioCtxRef, srcNode);
+      } else {
+        cancel();
+        o.onError("start-failed");
+      }
+    }
+  };
+
   const run = async () => {
     let srcNode: MediaStreamAudioSourceNode | null = null;
 
-    // 1. Sequential getUserMedia first (matches JanSeva pattern: avoids Windows mic contention)
     if (navigator.mediaDevices?.getUserMedia) {
       try {
         stream = await navigator.mediaDevices.getUserMedia({
@@ -219,7 +328,7 @@ export function createRecorder(o: {
             if (level > 0.12) {
               heardSpeechAudio = true;
               lastSpeechAt = now;
-            } else if (usingWavFallback && heardSpeechAudio && now - lastSpeechAt > 1200 && now - startedAt > 1500) {
+            } else if (usingWavFallback && heardSpeechAudio && now - lastSpeechAt > 1400 && now - startedAt > 1800) {
               finish();
               return;
             }
@@ -245,91 +354,25 @@ export function createRecorder(o: {
 
     if (!listening) return;
     o.onAudioStart();
-
-    // 2. Start SpeechRecognition AFTER getUserMedia succeeds
-    if (!SR) {
-      usingWavFallback = true;
-      return;
-    }
-
-    rec = new SR();
-    rec.lang = o.lang;
-    rec.interimResults = true;
-    rec.continuous = false;
-    rec.maxAlternatives = 1;
-
-    rec.onresult = (event: any) => {
-      let combined = "";
-      for (let i = 0; i < event.results.length; i++) {
-        const alt = event.results[i][0];
-        if (alt) {
-          combined += alt.transcript + " ";
-          if (alt.confidence > 0) finalConf = alt.confidence;
-        }
-      }
-      finalText = combined.trim();
-      if (finalText) o.onInterim(finalText);
-    };
-
-    rec.onerror = (err: any) => {
-      const code = err?.error || "mic-error";
-      if (code === "not-allowed" || code === "audio-capture") {
-        cancel();
-        o.onError(code);
-        return;
-      }
-      if (code === "aborted" && finishing) return;
-      // Switch smoothly to WAV + /api/stt fallback if browser SpeechRecognition fails
-      if (audioCtx && srcNode) {
-        usingWavFallback = true;
-        attachWavCapture(audioCtx, srcNode);
-      } else {
-        cancel();
-        o.onError(code);
-      }
-    };
-
-    rec.onend = () => {
-      if (finishing) {
-        void deliver();
-        return;
-      }
-      if (!listening) return;
-      if (finalText) {
-        finishing = true;
-        void deliver();
-      } else if (!usingWavFallback) {
-        finishing = true;
-        void deliver();
-      }
-    };
-
-    try {
-      rec.start();
-    } catch {
-      if (audioCtx && srcNode) {
-        usingWavFallback = true;
-        attachWavCapture(audioCtx, srcNode);
-      } else {
-        cancel();
-        o.onError("start-failed");
-      }
-    }
+    startSR(audioCtx, srcNode);
   };
 
   return {
     start() {
-      finalText = "";
+      committedParts = [];
+      sessionFinals.clear();
+      currentInterim = "";
       finalConf = 0.92;
       pcmChunks = [];
       heardSpeechAudio = false;
       usingWavFallback = !SR;
+      restarts = 0;
       startedAt = Date.now();
       lastSpeechAt = startedAt;
       listening = true;
       finishing = false;
       void run();
-      hardTimer = window.setTimeout(finish, 15000);
+      hardTimer = window.setTimeout(finish, 25000);
     },
     done: finish,
     cancel,
