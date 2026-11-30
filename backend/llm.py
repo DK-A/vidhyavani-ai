@@ -228,9 +228,10 @@ def _fetch_wikipedia_fact(query: str) -> str | None:
         return None
 
 
-def explore_socratic_reply(utterance: str, lang: str, grade: str, step_idx: int) -> str:
-    """Answer any student doubt accurately + handle natural friendly conversation."""
+def explore_socratic_reply(utterance: str, lang: str, grade: str, step_idx: int, context: str = "") -> str:
+    """Answer any student doubt accurately + handle multi-turn continuation."""
     q_lower = utterance.lower().strip()
+    ctx_lower = context.lower().strip()
     q_words = re.findall(r"[a-zA-Z\u0B80-\u0BFF\u0900-\u097F\u0C80-\u0CFF]+", q_lower)
     use_lang = lang if lang in {"en", "ta", "hi", "kn"} else "en"
 
@@ -303,35 +304,42 @@ def explore_socratic_reply(utterance: str, lang: str, grade: str, step_idx: int)
         except Exception:
             pass
 
-    # 2. Match curated Science/Math/Everyday packs
+    # 2. Match curated Science/Math/Everyday packs (use context on follow-up turns!)
+    match_target = ctx_lower if (step_idx >= 1 and ctx_lower) else q_lower
     for keywords, lang_map in _EXPLORE_PACKS:
-        if any(kw in q_lower for kw in keywords):
+        if any(kw in match_target for kw in keywords):
             prompts = lang_map.get(use_lang, lang_map["en"])
-            return prompts[min(step_idx, len(prompts) - 1)]
+            next_prompt = prompts[min(step_idx, len(pack_prompts := prompts) - 1)]
+            if step_idx >= 1:
+                ack = {
+                    "en": f"Nice thought on \"{utterance[:30]}\"! ",
+                    "ta": f"\"{utterance[:25]}\" — நல்ல சிந்தனை! ",
+                    "hi": f"\"{utterance[:25]}\" — बढ़िया सोच! ",
+                    "kn": f"\"{utterance[:25]}\" — ಒಳ್ಳೆಯ ಯೋಚನೆ! ",
+                }[use_lang]
+                return ack + next_prompt
+            return next_prompt
 
-    # 3. Follow-up awareness when student answers Vani's question (step_idx >= 1)
+    # 3. Follow-up continuation when student answers Vani's question (step_idx >= 1)
     if step_idx >= 1:
+        topic_name = _extract_topic_query(context) if context else "this topic"
         unsure_words = ("don't know", "dont know", "not sure", "no idea", "tell me", "explain", "idk")
         if any(u in q_lower for u in unsure_words):
-            wiki = _fetch_wikipedia_fact(utterance)
+            wiki = _fetch_wikipedia_fact(context or utterance)
             if wiki:
-                return f"Here's the key idea: {wiki} Does that make sense, or would you like an everyday example?"
+                return f"No worries! Looking closer at {topic_name}: {wiki} Does that clear it up, or want an everyday example?"
             return {
-                "en": "Here is a quick way to picture it: energy or force always moves from where there is more to where there is less. Can you think of one everyday example of this?",
-                "ta": "இதை எளிதாகப் புரிந்துகொள்ளலாம்: ஆற்றல் அல்லது விசை எப்போதும் அதிகமான இடத்திலிருந்து குறைவான இடத்திற்குச் செல்லும். இதற்கு ஒரு அன்றாட உதாரணம் சொல்ல முடியுமா?",
-                "hi": "इसे ऐसे समझो: ऊर्जा या बल हमेशा ज़्यादा से कम की ओर जाता है। क्या आप इसका कोई रोज़मर्रा का उदाहरण सोच सकते हैं?",
-                "kn": "ಇದನ್ನು ಹೀಗೆ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ: ಶಕ್ತಿ ಅಥವಾ ಬಲ ಯಾವಾಗಲೂ ಹೆಚ್ಚಿನ ಕಡೆಯಿಂದ ಕಡಿಮೆ ಕಡೆಗೆ ಚಲಿಸುತ್ತದೆ. ಇದಕ್ಕೆ ಒಂದು ದೈನಂದಿನ ಉದಾಹರಣೆ ಹೇಳಬಲ್ಲಿರಾ?",
+                "en": f"Here is a simple way to picture {topic_name}: energy or force always moves from where there is more to where there is less. Can you spot one everyday example?",
+                "ta": f"{topic_name} பற்றி எளிதாகப் புரிந்துகொள்ளலாம்: ஆற்றல் எப்போதும் அதிக இடத்திலிருந்து குறைவான இடத்திற்குச் செல்லும். ஒரு உதாரணம் சொல்ல முடியுமா?",
+                "hi": f"{topic_name} को ऐसे समझो: ऊर्जा हमेशा ज़्यादा से कम की ओर जाती है। क्या आप इसका कोई उदाहरण सोच सकते हैं?",
+                "kn": f"{topic_name} ಬಗ್ಗೆ ಹೀಗೆ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ: ಶಕ್ತಿ ಯಾವಾಗಲೂ ಹೆಚ್ಚಿನ ಕಡೆಯಿಂದ ಕಡಿಮೆ ಕಡೆಗೆ ಚಲಿಸುತ್ತದೆ. ಒಂದು ಉದಾಹರಣೆ ಹೇಳಬಲ್ಲಿರಾ?",
             }[use_lang]
 
-        # Acknowledge what the student actually said, explain a bit more, then ask Socratically
-        fact = _fetch_wikipedia_fact(utterance)
-        if fact:
-            return f"Good point! {fact} Now, how would you connect that to what you see in daily life?"
         return {
-            "en": f"Good thinking on \"{utterance[:35]}\"! That happens because every cause creates a predictable effect in nature. What do you think would change if we reversed one step?",
-            "ta": f"\"{utterance[:30]}\" பற்றிய நல்ல சிந்தனை! இயற்கையில் ஒவ்வொரு செயலுக்கும் ஒரு எதிர்வினை உண்டு. இதில் ஒரு படியை மாற்றினால் என்ன ஆகும்?",
-            "hi": f"\"{utterance[:30]}\" के बारे में बढ़िया सोच! प्रकृति में हर कारण का एक निश्चित परिणाम होता है। अगर हम एक कदम उल्टा कर दें तो क्या होगा?",
-            "kn": f"\"{utterance[:30]}\" ಬಗ್ಗೆ ಒಳ್ಳೆಯ ಯೋಚನೆ! ಪ್ರಕೃತಿಯಲ್ಲಿ ಪ್ರತಿಯೊಂದು ಕಾರಣಕ್ಕೂ ಒಂದು ಫಲಿತಾಂಶವಿರುತ್ತದೆ. ಒಂದು ಹಂತವನ್ನು ಬದಲಿಸಿದರೆ ಏನಾಗುತ್ತದೆ?",
+            "en": f"Great follow-up on {topic_name}! Connecting \"{utterance[:30]}\" shows real thinking — in science, every cause links directly to what we observe. What else do you think happens next in {topic_name}?",
+            "ta": f"{topic_name} பற்றிய நல்ல பதில்! \"{utterance[:25]}\" என்பது சரியான சிந்தனை. இதில் அடுத்து என்ன நடக்கும் என்று நினைக்கிறாய்?",
+            "hi": f"{topic_name} पर बढ़िया जवाब! \"{utterance[:25]}\" बिल्कुल सही दिशा में है। आपको आगे क्या लगता है?",
+            "kn": f"{topic_name} ಬಗ್ಗೆ ಒಳ್ಳೆಯ ಉತ್ತರ! \"{utterance[:25]}\" ಸರಿಯಾದ ಯೋಚನೆ. ಮುಂದೆ ಏನಾಗುತ್ತದೆ ಎಂದು ನಿಮಗೆ ಅನಿಸುತ್ತದೆ?",
         }[use_lang]
 
     # 4. First turn on any general topic -> Real Wikipedia fact + Socratic question!

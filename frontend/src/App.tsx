@@ -127,6 +127,7 @@ export function App() {
   const [inputMode, setInputMode] = useState<"wispr" | "browser">("browser");
   const [exploreMode, setExploreMode] = useState<boolean>(false);
   const [exploreStep, setExploreStep] = useState<number>(0);
+  const [exploreContext, setExploreContext] = useState<string>("");
 
   // Daily Puzzle state
   const [showPuzzleModal, setShowPuzzleModal] = useState<boolean>(false);
@@ -233,9 +234,10 @@ export function App() {
       }
     }
     stopAudio();
-    const exp = await exploreDoubt(q, lang, grade, 0);
+    const exp = await exploreDoubt(q, lang, grade, 0, q);
     setExploreMode(true);
     setExploreStep(1);
+    setExploreContext(q);
     setActiveTopic({ id: "explore", title: { en: `General Learning (${grade})` }, subskills: [] });
     setSessionId("explore");
     setPhase("ROUTE");
@@ -248,6 +250,17 @@ export function App() {
     speakTurn(exp.say);
   };
 
+  const handleExploreTurn = async (txt: string) => {
+    if (!txt.trim()) return;
+    setLastHeard(txt);
+    setTypedText("");
+    const exp = await exploreDoubt(txt, lang, grade, exploreStep, exploreContext);
+    setExploreStep((s) => s + 1);
+    setThinkingPts((p) => p + 5);
+    setSay(exp.say);
+    speakTurn(exp.say);
+  };
+
   const handleTurn = async (
     text: string,
     confidence: number | null,
@@ -255,6 +268,10 @@ export function App() {
     replaceLast = false
   ) => {
     if (!sessionId) return;
+    if (exploreMode) {
+      await handleExploreTurn(text);
+      return;
+    }
     if (text) setLastHeard(text);
     setReplaceMode(false);
     const res = await sendTurn({
@@ -887,12 +904,7 @@ export function App() {
                           const txt = typedText;
                           setTypedText("");
                           if (exploreMode) {
-                            setLastHeard(txt);
-                            const exp = await exploreDoubt(txt, lang, grade, exploreStep);
-                            setExploreStep((s) => s + 1);
-                            setThinkingPts((p) => p + 5);
-                            setSay(exp.say);
-                            speakTurn(exp.say);
+                            await handleExploreTurn(txt);
                             return;
                           }
                           handleTurn(txt, null, "typed", replaceMode);

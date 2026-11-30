@@ -26,11 +26,11 @@ export async function routeUtterance(utterance: string, lang: string) {
   return r.json();
 }
 
-export async function exploreDoubt(utterance: string, lang: string, grade: string, stepIdx: number) {
+export async function exploreDoubt(utterance: string, lang: string, grade: string, stepIdx: number, context = "") {
   const r = await fetch("/api/explore", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ utterance, lang, grade, step_idx: stepIdx }),
+    body: JSON.stringify({ utterance, lang, grade, step_idx: stepIdx, context }),
   });
   return r.json();
 }

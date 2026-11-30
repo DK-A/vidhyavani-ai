@@ -94,6 +94,7 @@ class ExploreReq(BaseModel):
     lang: str = "en"
     grade: str = "Class 8"
     step_idx: int = 0
+    context: str = ""
 
 
 class StartReq(BaseModel):
@@ -188,7 +189,7 @@ def explore(req: ExploreReq):
     from urllib.parse import quote
 
     use_lang = req.lang if req.lang in SUPPORTED_LANGS else "en"
-    reply = explore_socratic_reply(req.utterance, use_lang, req.grade, req.step_idx)
+    reply = explore_socratic_reply(req.utterance, use_lang, req.grade, req.step_idx, req.context)
     audio_url = ENGINE.audio_for(use_lang, reply) or f"/api/tts?lang={use_lang}&text={quote(reply)}"
     return {
         "say": {"text": reply, "audio": audio_url},
