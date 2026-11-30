@@ -314,7 +314,33 @@ def build_docx() -> None:
     )
 
     # --- SECTION VII ---
-    add_heading_styled(doc, "VII. MVP Scope, Complete Product Roadmap & Conclusion", level=1)
+    add_heading_styled(doc, "VII. Dependencies, Cost Resilience & Failure Fallbacks", level=1)
+    add_body(
+        doc,
+        "VidhyaVani AI is engineered so no single external tool or paid API can break the core learning experience if it becomes costly, rate-limited, or unavailable:",
+    )
+    add_styled_table(
+        doc,
+        ["Dependency / Service", "Role in VidhyaVani AI", "What Happens If It Gets Costly or Stops Working"],
+        [
+            ["Wispr Flow (Desktop Voice)", "Primary hands-free dictation on laptop", "Browser Web Speech API, 16 kHz WAV /api/stt, or typed input / sample chips take over seamlessly"],
+            ["Web Speech API & /api/stt", "Browser speech-to-text & WAV fallback", "Swaps cleanly to Wispr Flow, typed answers, 'Not sure', or 'Show Answer' chips; optional local Whisper Tiny on roadmap"],
+            ["gTTS (Text-to-Speech)", "446 bundled female MP3s + /api/tts", "All 446 curated sprint clips are pre-bundled offline in content/audio/; dynamic turns fall back to browser speechSynthesis"],
+            ["Wikimedia REST API", "Open-topic general Q&A lookup", "Falls back in <1 ms to curated 4-language Socratic packs and local deterministic guidance with zero crashes"],
+            ["Optional OpenAI/Groq LLM", "Not required (optional enhancement)", "100% of sprints, 17-row FSM, matcher, and general Q&A run at ₹0 with zero external LLM API keys"],
+        ],
+    )
+
+    add_heading_styled(doc, "VIII. Target Users, Market Size & Launch Plan", level=1)
+    add_body(
+        doc,
+        "Target Users: First-generation students in Classes 6–10 (ages 11–16) and their parents across semi-urban and rural India—representing 100M+ learners who think faster in Tamil, Hindi, Kannada, or spoken Indian English than they type.",
+    )
+    add_bullet(doc, "Phase 1 — First 1,000 Users (Weeks 1–4): ", "Partner with 10 government-aided schools and after-school tuition centers in Tamil Nadu and Karnataka using WhatsApp parent groups and 5-minute daily voice sprint challenges.")
+    add_bullet(doc, "Phase 2 — Community & Teacher Loop (Months 2–3): ", "Equip tuition teachers with zero-setup Vercel/Docker links and one-click WhatsApp parent audio summaries, driving organic word-of-mouth referrals across families.")
+    add_bullet(doc, "Phase 3 — Statewide Scale (Months 4–12): ", "Expand from 4 to 12+ Indian languages aligned with NCERT & State-Board syllabi, add offline Whisper Tiny for low-connectivity schools, and introduce Phone OTP with DPDP parental consent.")
+
+    add_heading_styled(doc, "IX. MVP Scope vs. Complete Product Roadmap", level=1)
     add_styled_table(
         doc,
         ["Capability", "Hackathon MVP (Live Today)", "Complete Product Roadmap"],
@@ -326,7 +352,7 @@ def build_docx() -> None:
         ],
     )
 
-    add_heading_styled(doc, "VIII. Conclusion & Future Work", level=1)
+    add_heading_styled(doc, "X. Conclusion & Future Work", level=1)
     add_body(
         doc,
         "VidhyaVani AI demonstrates that an equitable, voice-first Socratic tutor can be both pedagogically rigorous and engineering-efficient without relying on costly proprietary GPU infrastructure. "
