@@ -15,8 +15,8 @@ from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-DOCX_PATH = DOCS / "VidhyaVani_AI_Pitch_Deck_IEEE.docx"
-PDF_PATH = DOCS / "VidhyaVani_AI_Pitch_Deck_IEEE.pdf"
+DOCX_PATH = DOCS / "VidhyaVani_AI_Submission_Deck.docx"
+PDF_PATH = DOCS / "VidhyaVani_AI_Submission_Deck.pdf"
 
 EMERALD = RGBColor(0x0D, 0x5C, 0x46)
 NAVY = RGBColor(0x0F, 0x17, 0x2A)
